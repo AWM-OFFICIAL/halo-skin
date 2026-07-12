@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halo Skin — Barrier Cream</title>
+<meta name="description" content="Halo Skin Barrier Cream. 72-hour hydration, clinically measured. $38, 4.9 stars from 1,248 reviews.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%233D332B'/><ellipse cx='32' cy='20' rx='16' ry='6' fill='none' stroke='%23C9A15C' stroke-width='3'/><rect x='22' y='30' width='20' height='18' rx='5' fill='%23F4DFD0'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#FBF7F1; --peach:#F4DFD0; --taupe:#B5A192; --gold:#C9A15C; --ink:#3D332B;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--ivory);color:var(--ink);font-family:'Jost',sans-serif;font-weight:400;font-size:1.02rem;line-height:1.65}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.12}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.5rem}
+
+/* announcement + nav */
+.announce{background:var(--ink);color:var(--ivory);text-align:center;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;padding:.55rem 1rem}
+.announce em{font-style:normal;color:var(--gold)}
+header{position:sticky;top:0;z-index:20;background:var(--ivory);border-bottom:1px solid var(--peach)}
+nav{max-width:1080px;margin:0 auto;padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.wordmark{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.5rem;text-decoration:none;letter-spacing:.14em;text-transform:uppercase;position:relative;padding-top:.35rem}
+.wordmark::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:1.5rem;height:.75rem;border:1.5px solid var(--gold);border-bottom:none;border-radius:1.5rem 1.5rem 0 0}
+.nav-links{display:flex;gap:1.7rem;list-style:none;align-items:center}
+.nav-links a{text-decoration:none;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
+.nav-links a:hover{color:var(--gold)}
+.cart{font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ink);padding:.5rem 1.1rem;text-decoration:none}
+.cart:hover{background:var(--ink);color:var(--ivory)}
+.nav-toggle{display:none;background:none;border:1px solid var(--taupe);color:var(--ink);font:inherit;padding:.35rem .8rem;letter-spacing:.1em;cursor:pointer}
+
+/* PDP */
+.pdp{padding:4rem 0 5rem}
+.pdp .wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+/* product render with halo */
+.stage{position:relative;overflow:hidden;background:var(--peach);min-height:460px}
+.stage .hero-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.halo{position:absolute;width:280px;height:280px;border:2px solid var(--gold);border-radius:50%;top:16%;left:50%;transform:translateX(-50%)}
+.jar{position:relative;width:180px}
+.jar .lid{height:44px;background:var(--gold);border-radius:8px 8px 3px 3px}
+.jar .body{height:150px;background:var(--ivory);border-radius:4px 4px 14px 14px;display:flex;align-items:center;justify-content:center;flex-direction:column;box-shadow:0 18px 30px -14px rgba(61,51,43,.35)}
+.jar .body strong{font-family:'Cormorant Garamond',serif;font-weight:600;letter-spacing:.22em;font-size:1rem}
+.jar .body span{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--taupe);margin-top:.3rem}
+.stage .shadow{position:absolute;bottom:14%;width:200px;height:14px;background:var(--taupe);opacity:.35;border-radius:50%;filter:blur(6px)}
+/* buy column */
+.buy .eyebrow{font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink)}
+.buy h1{font-size:clamp(2.4rem,5vw,3.4rem);margin:.7rem 0 .9rem}
+.stars{color:var(--gold);letter-spacing:.12em}
+.rating{font-size:.9rem;margin-bottom:1.4rem}
+.rating a{text-decoration:underline;text-underline-offset:3px}
+.buy .desc{margin-bottom:1.8rem;max-width:44ch}
+.price-row{display:flex;align-items:baseline;gap:1rem;margin-bottom:1.6rem}
+.price{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:600}
+.size{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.btn{display:block;width:100%;max-width:380px;background:var(--ink);color:var(--ivory);text-align:center;text-decoration:none;padding:1.05rem;font-size:.9rem;letter-spacing:.24em;text-transform:uppercase;border:1px solid var(--ink);transition:.2s}
+.btn:hover{background:transparent;color:var(--ink)}
+.perks{list-style:none;margin-top:1.6rem;font-size:.9rem;display:grid;gap:.45rem}
+.perks li::before{content:"— ";color:var(--gold)}
+
+/* claim strip */
+.claim{background:linear-gradient(rgba(61,51,43,.82),rgba(61,51,43,.87)),url('images/stat-bg.webp') center/cover var(--ink);color:var(--ivory);text-align:center;padding:5rem 1.5rem}
+.claim h2{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:500}
+.claim h2 em{color:var(--gold);font-style:italic}
+.claim p{max-width:56ch;margin:.8rem auto 0;font-size:.95rem;font-weight:300}
+
+/* ingredients */
+.ings{padding:5rem 0}
+.ings h2{text-align:center;font-size:clamp(1.9rem,4.5vw,2.7rem);margin-bottom:2.8rem}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.tile{background:#fff;border:1px solid var(--peach);padding:2rem 1.7rem;text-align:center}
+.tile .ing-halo{width:8.6rem;height:8.6rem;margin:0 auto 1.4rem;position:relative;border-radius:50%}
+.tile .ing-halo::before{content:"";position:absolute;inset:-9px;border:1.5px solid var(--gold);border-radius:50%}
+.tile .ing-halo img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.tile h3{font-size:1.4rem;margin-bottom:.5rem}
+.tile p{font-size:.93rem}
+
+/* lifestyle band */
+.life{position:relative;background:var(--peach)}
+.life img{width:100%;height:clamp(360px,58vh,580px);object-fit:cover;object-position:center 28%;display:block}
+.life .life-cap{position:absolute;left:6%;bottom:8%;max-width:23rem;background:var(--ivory);padding:1.7rem 1.9rem;box-shadow:0 22px 40px -20px rgba(61,51,43,.5)}
+.life .life-cap h2{font-size:clamp(1.6rem,3.5vw,2.2rem);margin-bottom:.5rem}
+.life .life-cap p{font-size:.93rem}
+@media (max-width:600px){.life .life-cap{left:1rem;right:1rem;bottom:1rem;max-width:none}}
+
+/* reviews */
+.reviews{background:var(--peach);padding:5rem 0}
+.reviews h2{text-align:center;font-size:clamp(1.9rem,4.5vw,2.7rem)}
+.reviews .sub{text-align:center;margin:.5rem 0 3rem;font-size:.95rem}
+.rev-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.rev{background:var(--ivory);padding:1.8rem 1.6rem}
+.rev .stars{display:block;margin-bottom:.7rem}
+.rev p{font-size:.95rem;margin-bottom:1rem}
+.rev cite{font-style:normal;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase}
+.rev .verified{color:var(--gold)}
+
+/* cta */
+.cta{padding:5.5rem 1.5rem;text-align:center}
+.cta h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:1rem}
+.cta p{max-width:42ch;margin:0 auto 2.2rem}
+.cta .btn{display:inline-block;width:auto;padding:1.05rem 3rem}
+
+/* footer */
+footer{background:var(--ink);color:var(--ivory);padding:3.5rem 0 2.5rem;text-align:center}
+footer .wordmark{color:var(--ivory)}
+.foot-links{list-style:none;display:flex;gap:1.8rem;justify-content:center;flex-wrap:wrap;margin:1.6rem 0}
+.foot-links a{text-decoration:none;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
+.foot-links a:hover{color:var(--gold)}
+footer address{font-style:normal;font-size:.9rem;font-weight:300;margin-bottom:1.4rem}
+footer small{font-size:.83rem;color:var(--taupe)}
+
+/* 3D halo — the ring tilts into a floating disc above the jar */
+::selection{background:var(--gold);color:var(--ink)}
+.stage{perspective:900px}
+.halo{transform:translateX(-50%) rotateX(58deg);animation:hover-halo 7s ease-in-out infinite}
+@keyframes hover-halo{
+  0%,100%{transform:translateX(-50%) rotateX(58deg) translateZ(0)}
+  50%{transform:translateX(-50%) rotateX(58deg) translateZ(18px)}
+}
+.jar{transition:transform .5s ease}
+.stage:hover .jar{transform:rotateY(9deg)}
+@media (prefers-reduced-motion:reduce){.halo{animation:none}}
+
+@media (max-width:900px){
+  .pdp .wrap{grid-template-columns:1fr;gap:2.5rem}
+  .tiles,.rev-row{grid-template-columns:1fr}
+}
+@media (max-width:767px){
+  .nav-toggle{display:block}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--ivory);flex-direction:column;padding:1.2rem 1.5rem 1.5rem;gap:1rem;border-bottom:1px solid var(--peach)}
+  .nav-links.open{display:flex}
+}
+</style>
+</head>
+<body>
+
+<p class="announce">Free shipping over <em>$50</em> · 30-day empty-jar returns</p>
+<header>
+  <nav aria-label="Main">
+    <a class="wordmark" href="#">Halo Skin</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul class="nav-links" id="menu">
+      <li><a href="#product">Barrier Cream</a></li>
+      <li><a href="#ingredients">Inside the jar</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a class="cart" href="#product">Bag (0)</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="pdp" id="product">
+    <div class="wrap">
+      <div class="stage">
+        <img class="hero-shot" src="images/product-hero.webp" alt="Halo Skin Barrier Cream jar on a blush background" width="1200" height="960" fetchpriority="high">
+      </div>
+      <div class="buy">
+        <p class="eyebrow">Bestseller · Restocked</p>
+        <h1>Barrier Cream</h1>
+        <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> 4.9 · <a href="#reviews">1,248 reviews</a></p>
+        <p class="desc">A ceramide-dense daily moisturiser that rebuilds your skin barrier and keeps it hydrated for 72 hours — measured, not marketed. Fragrance-free, suitable for skin that reacts to everything.</p>
+        <div class="price-row"><span class="price">$38</span><span class="size">50 ml / 1.7 fl oz</span></div>
+        <a class="btn" href="#">Add to bag — $38</a>
+        <ul class="perks">
+          <li>72-hour hydration, instrument-verified</li>
+          <li>Fragrance-free · vegan · dermatologist-tested</li>
+          <li>Subscribe &amp; save 15%, pause anytime</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="claim">
+    <h2>Hydration that outlasts <em>the weekend</em></h2>
+    <p>In independent corneometer testing on 33 participants, skin moisture remained elevated 72 hours after a single application. One jar, three days of calm.</p>
+  </section>
+
+  <section class="life" aria-label="Barrier Cream texture">
+    <img src="images/product-open.webp" alt="Open jar of Halo Skin Barrier Cream showing its whipped texture" loading="lazy" width="1200" height="960" style="object-position:center 48%">
+    <div class="life-cap">
+      <h2>A cushiony, fast-sinking balm</h2>
+      <p>Whipped to a soft-serve texture that melts on contact — rich enough for winter, light enough to layer under SPF.</p>
+    </div>
+  </section>
+
+  <section class="ings" id="ingredients">
+    <div class="wrap">
+      <h2>Three ingredients doing the work</h2>
+      <div class="tiles">
+        <div class="tile">
+          <div class="ing-halo"><img src="images/ing-ceramide.webp" alt="Golden ceramide droplets" loading="lazy" width="760" height="608"></div>
+          <h3>Ceramide Complex 5%</h3>
+          <p>The same lipids your barrier is built from, replaced in the same ratio they naturally occur.</p>
+        </div>
+        <div class="tile">
+          <div class="ing-halo"><img src="images/ing-panthenol.webp" alt="Panthenol serum drop rippling in a dish" loading="lazy" width="760" height="608"></div>
+          <h3>Panthenol B5</h3>
+          <p>Calms visible redness within the first hour and helps skin hold water through day three.</p>
+        </div>
+        <div class="tile">
+          <div class="ing-halo"><img src="images/ing-oat.webp" alt="Oats and oat lipid extract flat lay" loading="lazy" width="760" height="608"></div>
+          <h3>Oat Lipid Extract</h3>
+          <p>A breathable, non-greasy seal that keeps the first two ingredients where they belong.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="life" aria-label="Barrier Cream in use">
+    <img src="images/lifestyle.webp" alt="A person applying Halo Skin Barrier Cream" loading="lazy" width="1280" height="1024">
+    <div class="life-cap">
+      <h2>Two fingertips, morning and night</h2>
+      <p>No ritual, no ten-step routine. Warm it between your fingers, press it in, done — the barrier does the rest for three days.</p>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews">
+    <div class="wrap">
+      <h2>1,248 people, one refrain</h2>
+      <p class="sub">4.9 average · 96% would repurchase</p>
+      <div class="rev-row">
+        <article class="rev">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <p>"My dermatologist asked what I'd changed. It was this. Nothing else, just this."</p>
+          <cite>Ines M. · <span class="verified">Verified buyer</span></cite>
+        </article>
+        <article class="rev">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <p>"Survived a ski trip, retinol night, and my usual winter flake season. Jar two is already ordered."</p>
+          <cite>Tomas K. · <span class="verified">Verified buyer</span></cite>
+        </article>
+        <article class="rev">
+          <span class="stars" aria-hidden="true">★★★★☆</span>
+          <p>"Took a week to see the difference — then I couldn't unsee it. Wish the jar were bigger."</p>
+          <cite>Adaeze O. · <span class="verified">Verified buyer</span></cite>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Your barrier, back on duty</h2>
+    <p>In stock now — the last restock sold through in eleven days.</p>
+    <a class="btn" href="#product">Add to bag — $38</a>
+  </section>
+</main>
+
+<footer>
+  <a class="wordmark" href="#">Halo Skin</a>
+  <ul class="foot-links">
+    <li><a href="#">Instagram</a></li>
+    <li><a href="#">TikTok</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="mailto:care@haloskin.example">care@haloskin.example</a></li>
+  </ul>
+  <address>Halo Skin Lab · 22 Clearwater Road, Vancouver BC</address>
+  <small>© 2026 Halo Skin — a WAYYSTAR Technologies concept</small>
+</footer>
+
+<script>
+const t=document.querySelector('.nav-toggle'),m=document.getElementById('menu');
+t.addEventListener('click',()=>{const o=m.classList.toggle('open');t.setAttribute('aria-expanded',o)});
+m.addEventListener('click',e=>{if(e.target.tagName==='A'){m.classList.remove('open');t.setAttribute('aria-expanded','false')}});
+</script>
+</body>
+</html>
