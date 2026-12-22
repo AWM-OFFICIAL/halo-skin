@@ -9,69 +9,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-:root{--ivory:#FBF7F1;--peach:#F4DFD0;--taupe:#B5A192;--gold:#C9A15C;--ink:#3D332B}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--ivory);color:var(--ink);font-family:'Jost',sans-serif;font-weight:400;font-size:1.02rem;line-height:1.65}
-h1,h2{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.12}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-header{position:sticky;top:0;z-index:20;background:var(--ivory);border-bottom:1px solid var(--peach)}
-nav{max-width:1080px;margin:0 auto;padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.wordmark{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.5rem;text-decoration:none;letter-spacing:.14em;text-transform:uppercase;position:relative;padding-top:.35rem}
-.wordmark::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:1.5rem;height:.75rem;border:1.5px solid var(--gold);border-bottom:none;border-radius:1.5rem 1.5rem 0 0}
-.nav-links{display:flex;gap:1.7rem;list-style:none;align-items:center}
-.nav-links a{text-decoration:none;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
-.nav-links a:hover{color:var(--gold)}
-.cart{font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ink);padding:.5rem 1.1rem;text-decoration:none}
-.cart:hover{background:var(--ink);color:var(--ivory)}
-.nav-toggle{display:none;background:none;border:1px solid var(--taupe);color:var(--ink);font:inherit;padding:.35rem .8rem;letter-spacing:.1em;cursor:pointer}
-.head{text-align:center;padding:5rem 1.5rem 3rem}
-.head .halo-dot{width:3.4rem;height:3.4rem;margin:0 auto 1.4rem;border-radius:50%;background:var(--peach);position:relative}
-.head .halo-dot::before{content:"";position:absolute;inset:-9px;border:1.5px solid var(--gold);border-radius:50%}
-.head h1{font-size:clamp(2.4rem,6vw,3.6rem)}
-.head p{max-width:46ch;margin:1rem auto 0}
-.faqs{max-width:680px;margin:0 auto;padding:1.5rem 1.5rem 5rem}
-details{border-top:1px solid var(--gold);padding:1.4rem 0}
-details:last-of-type{border-bottom:1px solid var(--gold)}
-summary{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:500;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-family:'Jost',sans-serif;color:var(--gold);font-size:1.5rem;font-weight:300;flex:none}
-details[open] summary::after{content:"−"}
-details p{margin-top:.9rem;max-width:60ch}
-.cta{background:var(--peach);text-align:center;padding:4rem 1.5rem}
-.cta h2{font-size:clamp(1.8rem,4.5vw,2.5rem);margin-bottom:1.5rem}
-.btn{display:inline-block;background:var(--ink);color:var(--ivory);text-decoration:none;padding:1rem 2.8rem;font-size:.9rem;letter-spacing:.24em;text-transform:uppercase;border:1px solid var(--ink);transition:.2s}
-.btn:hover{background:transparent;color:var(--ink)}
-footer{background:var(--ink);color:var(--ivory);padding:3rem 1.5rem 2.5rem;text-align:center}
-footer .wordmark{color:var(--ivory)}
-footer small{display:block;margin-top:1.4rem;font-size:.83rem;color:var(--taupe)}
-@media (max-width:767px){
-  .nav-toggle{display:block}
-  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--ivory);flex-direction:column;padding:1.2rem 1.5rem 1.5rem;gap:1rem;border-bottom:1px solid var(--peach)}
-  .nav-links.open{display:flex}
-}
-</style>
-</head>
-<body>
-
-<header>
+<link rel="stylesheet" href="skin.css"></head><body><header>
   <nav aria-label="Main">
-    <a class="wordmark" href="index.html">Halo Skin</a>
+    <a class="wordmark" href="index.html#">Halo Skin</a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
     <ul class="nav-links" id="menu">
       <li><a href="index.html#product">Barrier Cream</a></li>
+      <li><a href="index.html#ingredients">Inside the jar</a></li>
       <li><a href="index.html#reviews">Reviews</a></li>
-      <li><a href="faq.html" aria-current="page">FAQ</a></li>
-      <li><a class="cart" href="index.html#product">Bag (0)</a></li>
-    </ul>
+      <li><a href="faq.html">FAQ</a></li></ul><button class="cart">Bag (0)</button>
   </nav>
 </header>
 
-<main>
+<main id="website">
   <section class="head">
     <div class="halo-dot" aria-hidden="true"></div>
-    <h1>Questions, answered calmly</h1>
+    <h1>Your questions, <em>answered</em></h1>
     <p>Everything people ask us about Barrier Cream, skin barriers, and small jars that last longer than they look.</p>
   </section>
 
@@ -104,18 +57,15 @@ footer small{display:block;margin-top:1.4rem;font-size:.83rem;color:var(--taupe)
 
   <section class="cta">
     <h2>Still curious? Your skin can answer.</h2>
-    <a class="btn" href="index.html#product">Add to bag — $38</a>
+    <button class="btn">Add to bag　—　$38</button>
   </section>
 </main>
-
-<footer>
-  <a class="wordmark" href="index.html">Halo Skin</a>
-  <small>© 2026 Halo Skin — a WAYYSTAR Technologies concept</small>
-</footer>
-
-<script>
-const t=document.querySelector('.nav-toggle'),m=document.getElementById('menu');
-t.addEventListener('click',()=>{const o=m.classList.toggle('open');t.setAttribute('aria-expanded',o)});
-</script>
-</body>
-</html>
+<footer><a class="wordmark" href="index.html#website">Halo Skin</a>
+<p>Free shipping over $50 · 30-day empty-jar returns</p>
+<a href="faq.html">FAQ</a>　<a href="index.html#product">Barrier Cream</a>
+<small>© 2026 Halo Skin — a WAYYSTAR Technologies concept</small></footer>
+<dialog aria-labelledby="bag-title"><button class="close" aria-label="Close bag">×</button><h2 id="bag-title">Your bag</h2>
+<div class="item"><img src="images/product-hero.webp" alt=""><p>Barrier Cream · 50 ml</p>
+<button aria-label="Remove one">−</button> <output></output> <button aria-label="Add one">+</button></div>
+<p class="total" aria-live="polite"></p><small>Concept store · Checkout unavailable</small></dialog>
+<script src="skin.js"></script></body></html>
