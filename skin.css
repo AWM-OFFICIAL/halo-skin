@@ -170,3 +170,24 @@ body:has(dialog[open]){overflow:hidden}
  .film .claim div,.film .life-cap{padding-bottom:6svh}
  .film h2{font-size:38px}
 }
+
+.jar{display:none}
+.pinned .modeled :is(.stage,.life>img){visibility:hidden}
+.pinned .modeled :is(.pdp,.life){
+ background:radial-gradient(ellipse 22% 4% at 68% calc(51% + min(49vw,73svh) * (.39 + .16 * var(--lift,0))),#85523855,transparent),
+ radial-gradient(ellipse at 75% 10%,#e8bda8,transparent 62%),
+ linear-gradient(140deg,#fbf7f1 15%,#f4dfd0 55%,#e0b19f)
+}
+.pinned .modeled .jar{
+ display:block;position:absolute;pointer-events:none;
+ width:min(49vw,73svh);aspect-ratio:1/1.35;height:auto;
+ left:68%;top:51%;transform:translate(-50%,-50%)
+}
+@media(max-width:800px){
+ .pinned .modeled :is(.pdp,.life){
+   background:radial-gradient(ellipse 42% 2.6% at 50% calc(34% + min(98vw,47svh) * (.39 + .16 * var(--lift,0))),#85523855,transparent),
+   linear-gradient(160deg,#e8bda8,#f4dfd0 50%,#fbf7f1)
+ }
+ .pinned .modeled .jar{width:min(98vw,47svh);left:50%;top:34%}
+}
+.pinned .modeled .jar{transition:opacity .55s ease}

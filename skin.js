@@ -89,6 +89,12 @@ if (film) {
   const scenes = [...screen.querySelectorAll('section')]
   const enabled = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 620px)')
   const clamp = n => Math.max(0, Math.min(1, n))
+  const canvas = film.querySelector(".jar")
+  let jar
+  canvas.addEventListener("webglcontextlost", () => {
+    jar = null
+    screen.classList.remove("modeled")
+  })
   let frame = 0
   let previous = -1
 
@@ -100,6 +106,10 @@ if (film) {
     if (progress === previous) return
     previous = progress
     const position = progress * 3
+    if (jar) {
+      canvas.style.opacity = position >= 2 ? 0 : 1
+      if (position < 2) jar.draw(position)
+    }
     screen.style.setProperty('--progress', progress)
     scenes.forEach((scene, index) => {
       const local = position - index
@@ -118,6 +128,19 @@ if (film) {
       const limit = screen.clientHeight * (innerWidth <= 800 ? .5 : .94)
       if (scenes.some(scene => scene.querySelector('.buy,.life-cap,.claim div').offsetHeight > limit)) {
         film.classList.remove('pinned')
+      }
+    }
+    if (film.classList.contains('pinned') && window.createHaloJar) {
+      try {
+        jar ??= window.createHaloJar(canvas)
+        if (jar) {
+          screen.classList.add('modeled')
+          jar.resize()
+        }
+      } catch (error) {
+        screen.classList.remove('modeled')
+        jar = null
+        console.warn('Using product photography', error)
       }
     }
     updateHeader()
