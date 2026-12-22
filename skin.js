@@ -17,8 +17,10 @@ document.addEventListener('keydown', event => {
 })
 
 const header = find('header')
+const film = find('.film')
 function updateHeader() {
-  header.classList.toggle('scrolled', scrollY > 45)
+  const overIntro = film?.classList.contains("pinned") && film.getBoundingClientRect().bottom >= innerHeight - 5
+  header.classList.toggle("scrolled", scrollY > 45 && !overIntro)
 }
 addEventListener('scroll', updateHeader, {passive:true})
 updateHeader()
@@ -30,7 +32,7 @@ const reveal = new IntersectionObserver(entries => {
     reveal.unobserve(entry.target)
   }
 }, {threshold:0.18})
-document.querySelectorAll('.claim div,.life-cap,.tile,.wrap>h2,.cta h2,.head h1,.faqs h2').forEach(el => reveal.observe(el))
+document.querySelectorAll('main > .life .life-cap,.tile,.wrap>h2,.cta h2,.head h1,.faqs h2').forEach(el => reveal.observe(el))
 
 const reviews = [...document.querySelectorAll('.rev')]
 if (reviews.length) {
@@ -80,21 +82,60 @@ document.querySelectorAll('.btn').forEach(button => button.onclick = () => {
   bag.showModal()
 })
 
-// Move the outgoing chapter as the following photograph slides over it.
-const chapters = [...document.querySelectorAll('.film section')]
-const motion = matchMedia('(prefers-reduced-motion: no-preference) and (min-height:740px)')
-function updateChapters() {
-  if (!motion.matches) return
-  const positions = chapters.map(section => section.getBoundingClientRect().top)
-  chapters.slice(0,-1).forEach((section,i) => {
-    const progress = Math.min(1,Math.max(0,1-positions[i+1]/innerHeight))
-    section.style.setProperty('--zoom',1+progress*.12)
-    section.style.setProperty('--offset',(-progress*90)+'px')
-  })
-}
-if (chapters.length) {
-  addEventListener('scroll', updateChapters, {passive:true})
-  addEventListener('resize', updateChapters)
-  motion.addEventListener('change', updateChapters)
-  updateChapters()
+// A single sticky viewport keeps the photographs aligned while scrolling.
+
+if (film) {
+  const screen = film.querySelector('.screen')
+  const scenes = [...screen.querySelectorAll('section')]
+  const enabled = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 620px)')
+  const clamp = n => Math.max(0, Math.min(1, n))
+  let frame = 0
+  let previous = -1
+
+  function paint() {
+    frame = 0
+    if (!film.classList.contains('pinned')) return
+    const distance = film.offsetHeight - screen.offsetHeight
+    const progress = clamp(-film.getBoundingClientRect().top / distance)
+    if (progress === previous) return
+    previous = progress
+    const position = progress * 3
+    screen.style.setProperty('--progress', progress)
+    scenes.forEach((scene, index) => {
+      const local = position - index
+
+      const active = local >= 0 && (local < 1 || index === scenes.length - 1)
+      scene.style.opacity = local >= 0 ? 1 : 0
+      scene.style.setProperty('--scale', 1 + .09 * clamp((local + .3) / 1.6))
+      scene.classList.toggle('active', active)
+      scene.inert = !active
+    })
+  }
+
+  function configure() {
+    film.classList.toggle('pinned', enabled.matches)
+    if (enabled.matches) {
+      const limit = screen.clientHeight * (innerWidth <= 800 ? .5 : .94)
+      if (scenes.some(scene => scene.querySelector('.buy,.life-cap,.claim div').offsetHeight > limit)) {
+        film.classList.remove('pinned')
+      }
+    }
+    updateHeader()
+    previous = -1
+    if (film.classList.contains('pinned')) paint()
+    else scenes.forEach(scene => {
+      scene.inert = false
+      scene.style.removeProperty('opacity')
+      scene.style.removeProperty('--scale')
+      scene.classList.remove('active')
+    })
+  }
+
+  addEventListener('scroll', () => {
+    if (!frame) frame = requestAnimationFrame(paint)
+  }, {passive:true})
+  addEventListener('resize', configure)
+  enabled.addEventListener('change', configure)
+  document.fonts.ready.then(configure)
+  configure()
 }
