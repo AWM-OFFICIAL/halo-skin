@@ -17,30 +17,21 @@
 <header class="site-header" id="site-header">
   <div class="container header-inner">
     <a class="brand-mark" href="index.html#top" aria-label="Halo Skin home">
-      <svg viewBox="0 0 160 40" width="144" height="36" role="img" aria-hidden="true" focusable="false">
+      <svg viewBox="0 0 160 40" width="146" height="36" role="img" aria-hidden="true" focusable="false">
         <ellipse class="brand-halo" cx="76" cy="10" rx="18" ry="4.5" transform="rotate(-8 76 10)" pathLength="1"></ellipse>
-        <text x="0" y="30" fill="currentColor" font-family="Cormorant Garamond, Georgia, serif" font-size="22" font-weight="500" letter-spacing="3.5">HALO SKIN</text>
+        <text x="0" y="30" fill="currentColor" font-family="Cormorant Garamond, Georgia, serif" font-size="22" font-weight="600" letter-spacing="3.5">HALO SKIN</text>
       </svg>
     </a>
 
-    <nav class="desktop-nav" aria-label="Main">
-      <a href="index.html#product">Barrier Cream</a>
-      <a href="index.html#ingredients">Inside the jar</a>
-      <a href="index.html#science">Clinical results</a>
-      <a href="index.html#reviews">Reviews</a>
-      <a href="faq.html" aria-current="page">FAQ</a>
-    </nav>
+    <div class="header-right">
+      <nav class="desktop-nav" aria-label="Main">
+        <a href="index.html#formula">Formula</a>
+        <a href="index.html#science">Clinical</a>
+        <a href="index.html#reviews">Reviews</a>
+        <a href="faq.html" aria-current="page">FAQ</a>
+      </nav>
 
-    <div class="header-actions">
-      <button type="button" class="motion-btn" data-motion-toggle aria-pressed="false" aria-label="Pause motion">
-        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
-          <rect class="motion-icon-pause-a" x="3" y="2.5" width="3.5" height="11"></rect>
-          <rect class="motion-icon-pause-b" x="9.5" y="2.5" width="3.5" height="11"></rect>
-        </svg>
-        <span class="motion-label-text" data-motion-label>Pause motion</span>
-      </button>
-
-      <button type="button" class="cta cta--dark cta--compact header-bag" data-bag-open aria-controls="bag-dialog">
+      <button type="button" class="cta cta--dark cta--header header-bag" data-bag-open aria-controls="bag-dialog">
         <span data-bag-label>Open bag (0)</span>
         <span class="cta-arrow" aria-hidden="true">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"></path></svg>
@@ -63,8 +54,8 @@
 <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
   <ul class="drawer-list">
     <li><a href="index.html#product"><span>Barrier Cream</span><span class="drawer-index">[01]</span></a></li>
-    <li><a href="index.html#ingredients"><span>Inside the jar</span><span class="drawer-index">[02]</span></a></li>
-    <li><a href="index.html#science"><span>Clinical results</span><span class="drawer-index">[03]</span></a></li>
+    <li><a href="index.html#formula"><span>Formula</span><span class="drawer-index">[02]</span></a></li>
+    <li><a href="index.html#science"><span>Clinical</span><span class="drawer-index">[03]</span></a></li>
     <li><a href="index.html#reviews"><span>Reviews</span><span class="drawer-index">[04]</span></a></li>
     <li><a href="faq.html" aria-current="page"><span>FAQ</span><span class="drawer-index">[05]</span></a></li>
   </ul>
@@ -76,7 +67,12 @@
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"></path></svg>
       </span>
     </button>
-    <p class="drawer-meta">$38 for 50 ml, fragrance-free, 30-day empty-jar returns.</p>
+    <div class="drawer-foot-row">
+      <p class="drawer-meta">$38 for 50 ml, fragrance-free.</p>
+      <button type="button" class="motion-btn" data-motion-toggle aria-pressed="false" aria-label="Pause motion">
+        <span data-motion-label>Pause motion</span>
+      </button>
+    </div>
   </div>
 </div>
 
@@ -85,7 +81,7 @@
     <div class="container faq-hero-grid">
       <div>
         <p class="eyebrow">Frequently asked questions</p>
-        <h1 id="faq-page-title">Your questions, <em>answered</em></h1>
+        <h1 id="faq-page-title" data-split>Your questions, <em>answered</em></h1>
         <p>Everything people ask about Barrier Cream, skin barriers, clinical testing, shipping, and small batches that last about ten weeks.</p>
       </div>
       <div class="faq-hero-media">
@@ -98,14 +94,8 @@
     <div class="container faq-grid">
       <div class="faq-aside">
         <p class="eyebrow">Six common topics</p>
-        <h2 id="faq-list-heading">Routine, safety, and <em>orders</em></h2>
-        <a class="cta cta--stroke" href="index.html#product">
-          <span>Back to product</span>
-          <span class="cta-arrow" aria-hidden="true">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"></path></svg>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"></path></svg>
-          </span>
-        </a>
+        <h2 id="faq-list-heading" data-split>Routine, safety, and <em>orders</em></h2>
+        <a class="text-link" href="index.html#product">Back to Barrier Cream</a>
       </div>
 
       <div class="faq-list">
@@ -198,7 +188,7 @@
     <div class="container closing-grid">
       <div class="closing-copy">
         <p class="eyebrow">Barrier Cream, 50 ml</p>
-        <h2 id="faq-cta-heading">Still curious? <em>Your skin can answer</em></h2>
+        <h2 id="faq-cta-heading" data-split>Still curious? <em>Your skin can answer</em></h2>
         <p>$38, fragrance-free, vegan, with 30-day empty-jar returns.</p>
         <button type="button" class="cta cta--light cta--wide" data-add-bag>
           <span>Add to bag</span>
@@ -217,26 +207,35 @@
     <div class="footer-row">
       <div class="footer-brand">
         <a class="brand-mark" href="index.html#top" aria-label="Back to Halo Skin home">
-          <svg viewBox="0 0 160 40" width="144" height="36" role="img" aria-hidden="true" focusable="false">
+          <svg viewBox="0 0 160 40" width="146" height="36" role="img" aria-hidden="true" focusable="false">
             <ellipse class="brand-halo" cx="76" cy="10" rx="18" ry="4.5" transform="rotate(-8 76 10)" pathLength="1"></ellipse>
-            <text x="0" y="30" fill="currentColor" font-family="Cormorant Garamond, Georgia, serif" font-size="22" font-weight="500" letter-spacing="3.5">HALO SKIN</text>
+            <text x="0" y="30" fill="currentColor" font-family="Cormorant Garamond, Georgia, serif" font-size="22" font-weight="600" letter-spacing="3.5">HALO SKIN</text>
           </svg>
         </a>
         <p>Free shipping over $50, dispatched within 48 hours. 30-day empty-jar returns on Barrier Cream.</p>
       </div>
 
-      <div class="footer-specs" aria-label="Order terms">
-        <div class="spec-tile">
-          <strong class="tabular">$50+</strong>
-          <span>Free shipping threshold</span>
+      <div class="footer-gallery" aria-label="Order terms">
+        <div class="footer-tile">
+          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="4" y="10" width="28" height="18"></rect><path d="M4 15h28"></path></svg>
+          <div class="footer-tile-meta">
+            <strong class="tabular">$50+</strong>
+            <span>Free shipping</span>
+          </div>
         </div>
-        <div class="spec-tile">
-          <strong class="tabular">48 hrs</strong>
-          <span>Dispatch window</span>
+        <div class="footer-tile">
+          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="18" cy="18" r="13"></circle><path d="M18 10v8l5 3"></path></svg>
+          <div class="footer-tile-meta">
+            <strong class="tabular">48 hrs</strong>
+            <span>Dispatch window</span>
+          </div>
         </div>
-        <div class="spec-tile">
-          <strong class="tabular">30 days</strong>
-          <span>Empty-jar returns</span>
+        <div class="footer-tile">
+          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><ellipse cx="18" cy="12" rx="10" ry="3.5"></ellipse><path d="M8 12v14c0 2 4.5 3.5 10 3.5s10-1.5 10-3.5V12"></path></svg>
+          <div class="footer-tile-meta">
+            <strong class="tabular">30 days</strong>
+            <span>Empty-jar returns</span>
+          </div>
         </div>
       </div>
     </div>
@@ -260,7 +259,7 @@
           <ul>
             <li><a href="index.html#product">Barrier Cream</a></li>
             <li><a href="index.html#texture">Texture</a></li>
-            <li><a href="index.html#formula">Formulation</a></li>
+            <li><a href="index.html#formula">Formula</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -284,7 +283,16 @@
 
     <div class="footer-bottom">
       <p>&copy; <span data-current-year>2027</span> Halo Skin. A WAYYSTAR Technologies concept.</p>
-      <p>Concept store. Checkout unavailable.</p>
+      <div class="footer-bottom-meta">
+        <span>Concept store. Checkout unavailable.</span>
+        <button type="button" class="motion-btn" data-motion-toggle aria-pressed="false" aria-label="Pause motion">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+            <rect class="motion-icon-pause-a" x="3" y="2.5" width="3.5" height="11"></rect>
+            <rect class="motion-icon-pause-b" x="9.5" y="2.5" width="3.5" height="11"></rect>
+          </svg>
+          <span data-motion-label>Pause motion</span>
+        </button>
+      </div>
     </div>
   </div>
 </footer>

@@ -17,30 +17,21 @@
 <header class="site-header" id="site-header">
   <div class="container header-inner">
     <a class="brand-mark" href="#top" aria-label="Halo Skin home">
-      <svg viewBox="0 0 160 40" width="144" height="36" role="img" aria-hidden="true" focusable="false">
+      <svg viewBox="0 0 160 40" width="146" height="36" role="img" aria-hidden="true" focusable="false">
         <ellipse class="brand-halo" cx="76" cy="10" rx="18" ry="4.5" transform="rotate(-8 76 10)" pathLength="1"></ellipse>
-        <text x="0" y="30" fill="currentColor" font-family="Cormorant Garamond, Georgia, serif" font-size="22" font-weight="500" letter-spacing="3.5">HALO SKIN</text>
+        <text x="0" y="30" fill="currentColor" font-family="Cormorant Garamond, Georgia, serif" font-size="22" font-weight="600" letter-spacing="3.5">HALO SKIN</text>
       </svg>
     </a>
 
-    <nav class="desktop-nav" aria-label="Main">
-      <a href="#product">Barrier Cream</a>
-      <a href="#ingredients">Inside the jar</a>
-      <a href="#science">Clinical results</a>
-      <a href="#reviews">Reviews</a>
-      <a href="faq.html">FAQ</a>
-    </nav>
+    <div class="header-right">
+      <nav class="desktop-nav" aria-label="Main">
+        <a href="#formula">Formula</a>
+        <a href="#science">Clinical</a>
+        <a href="#reviews">Reviews</a>
+        <a href="faq.html">FAQ</a>
+      </nav>
 
-    <div class="header-actions">
-      <button type="button" class="motion-btn" data-motion-toggle aria-pressed="false" aria-label="Pause motion">
-        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
-          <rect class="motion-icon-pause-a" x="3" y="2.5" width="3.5" height="11"></rect>
-          <rect class="motion-icon-pause-b" x="9.5" y="2.5" width="3.5" height="11"></rect>
-        </svg>
-        <span class="motion-label-text" data-motion-label>Pause motion</span>
-      </button>
-
-      <button type="button" class="cta cta--dark cta--compact header-bag" data-bag-open aria-controls="bag-dialog">
+      <button type="button" class="cta cta--dark cta--header header-bag" data-bag-open aria-controls="bag-dialog">
         <span data-bag-label>Open bag (0)</span>
         <span class="cta-arrow" aria-hidden="true">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"></path></svg>
@@ -63,8 +54,8 @@
 <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
   <ul class="drawer-list">
     <li><a href="#product"><span>Barrier Cream</span><span class="drawer-index">[01]</span></a></li>
-    <li><a href="#ingredients"><span>Inside the jar</span><span class="drawer-index">[02]</span></a></li>
-    <li><a href="#science"><span>Clinical results</span><span class="drawer-index">[03]</span></a></li>
+    <li><a href="#formula"><span>Formula</span><span class="drawer-index">[02]</span></a></li>
+    <li><a href="#science"><span>Clinical</span><span class="drawer-index">[03]</span></a></li>
     <li><a href="#reviews"><span>Reviews</span><span class="drawer-index">[04]</span></a></li>
     <li><a href="faq.html"><span>FAQ</span><span class="drawer-index">[05]</span></a></li>
   </ul>
@@ -76,7 +67,12 @@
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"></path></svg>
       </span>
     </button>
-    <p class="drawer-meta">$38 for 50 ml, fragrance-free, 30-day empty-jar returns.</p>
+    <div class="drawer-foot-row">
+      <p class="drawer-meta">$38 for 50 ml, fragrance-free.</p>
+      <button type="button" class="motion-btn" data-motion-toggle aria-pressed="false" aria-label="Pause motion">
+        <span data-motion-label>Pause motion</span>
+      </button>
+    </div>
   </div>
 </div>
 
@@ -84,71 +80,71 @@
   <section class="hero" id="product" aria-labelledby="hero-heading">
     <div class="container hero-inner">
       <div class="hero-top">
-        <h1 class="hero-title" id="hero-heading">
-          <span class="line"><span class="line-inner">Barrier care built</span></span>
-          <span class="line"><span class="line-inner">for <em>sensitive skin</em></span></span>
+        <h1 class="hero-title" id="hero-heading" aria-label="Barrier care built for sensitive skin">
+          <span class="word-mask" aria-hidden="true"><span class="word-inner" style="--wi:0">Barrier</span></span>
+          <span class="word-mask" aria-hidden="true"><span class="word-inner" style="--wi:1">care</span></span>
+          <span class="word-mask" aria-hidden="true"><span class="word-inner" style="--wi:2">built</span></span>
+          <br>
+          <span class="word-mask" aria-hidden="true"><span class="word-inner" style="--wi:3">for</span></span>
+          <span class="word-mask" aria-hidden="true"><span class="word-inner" style="--wi:4"><em>sensitive</em></span></span>
+          <span class="word-mask" aria-hidden="true"><span class="word-inner" style="--wi:5"><em>skin</em></span></span>
         </h1>
       </div>
 
-      <div class="hero-grid">
-        <div class="hero-left hero-stagger">
-          <div class="hero-media-frame" data-hero-media>
-            <img src="images/product-hero.webp" alt="Halo Skin Barrier Cream 50 ml ceramic jar with brushed gold lid" width="1200" height="960" fetchpriority="high" decoding="sync">
-          </div>
+      <div class="hero-bottom hero-stagger">
+        <div class="hero-left">
           <a class="hero-scroll-cue" href="#texture">
-            <span>Scroll to explore</span>
+            <span>Scroll</span>
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2.5v10.5M3.5 9L8 13.5 12.5 9"></path></svg>
+          </a>
+          <a class="hero-medallion" href="#reviews">
+            <span class="medallion-circle">
+              <img src="images/product-hero.webp" alt="Halo Skin Barrier Cream 50 ml ceramic jar with brushed gold lid" width="1200" height="960" fetchpriority="high" decoding="sync">
+            </span>
+            <span class="medallion-text">
+              <strong>Barrier Cream, 50 ml</strong>
+              <span class="tabular">4.9 from 1,248 reviews</span>
+            </span>
           </a>
         </div>
 
-        <div class="hero-right hero-stagger" data-hero-copy>
-          <p class="eyebrow tabular">4.9 stars from 1,248 reviews</p>
-          <p class="hero-lead">Halo Skin Barrier Cream pairs 5% ceramide complex, panthenol B5, and oat lipid extract for 72-hour hydration after one application.</p>
-          <div class="hero-actions">
-            <button type="button" class="cta cta--dark" data-add-bag>
+        <div class="hero-right">
+          <p class="hero-lead">Halo Skin pairs 5% ceramide complex, panthenol B5, and oat lipid extract for 72-hour hydration after one application.</p>
+          <div class="hero-cta-row">
+            <button type="button" class="cta cta--stroke" data-add-bag>
               <span>Add to bag</span>
               <span class="cta-arrow" aria-hidden="true">
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"></path></svg>
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"></path></svg>
               </span>
             </button>
-            <a class="cta cta--stroke" href="#science">
-              <span>Clinical results</span>
-              <span class="cta-arrow" aria-hidden="true">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"></path></svg>
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"></path></svg>
-              </span>
-            </a>
+            <span class="hero-meta tabular">$38, fragrance-free and vegan</span>
           </div>
-          <p class="hero-meta tabular">$38, 50 ml ceramic jar, fragrance-free and vegan.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="texture-curtain" id="texture" aria-labelledby="texture-heading">
+  <section class="texture-curtain" id="texture" aria-label="Whipped texture of Barrier Cream">
     <div class="texture-frame" data-curtain>
       <img src="images/product-open.webp" alt="Open jar of Halo Skin Barrier Cream showing its whipped white texture" width="1200" height="960" loading="lazy" decoding="async">
-      <div class="texture-scrim" aria-hidden="true"></div>
     </div>
-    <div class="container texture-caption">
-      <div class="texture-caption-grid">
-        <div class="texture-caption-body">
-          <p class="eyebrow">Texture</p>
-          <h2 id="texture-heading">Whipped <em>texture</em></h2>
-          <p>Whipped to a soft-serve texture that melts on contact, rich enough for winter and light enough to layer under SPF.</p>
-        </div>
-      </div>
-    </div>
+    <p class="texture-pill">Whipped soft-serve texture that melts on contact and layers under SPF</p>
+    <button type="button" class="texture-ring-btn" data-motion-toggle aria-pressed="false" aria-label="Pause motion">
+      <svg class="texture-ring-svg" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+        <circle cx="22" cy="22" r="20"></circle>
+      </svg>
+      <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true" focusable="false">
+        <rect class="motion-icon-pause-a" x="3.5" y="2.5" width="3" height="11"></rect>
+        <rect class="motion-icon-pause-b" x="9.5" y="2.5" width="3" height="11"></rect>
+      </svg>
+    </button>
   </section>
 
   <section class="jar-showcase" id="formula" aria-labelledby="formula-heading">
-    <div class="container jar-layout">
-      <div class="jar-sticky">
-        <div class="jar-sticky-head">
-          <p class="eyebrow">Barrier Cream, 50 ml</p>
-          <h2 id="formula-heading">Inside the <em>formulation</em></h2>
-        </div>
+    <h2 class="visually-hidden" id="formula-heading">Barrier Cream formulation and benefits</h2>
+    <div class="formula-runway" data-formula-runway>
+      <div class="jar-sticky-layer">
         <div class="jar-stage" id="jar-stage">
           <div class="jar-fallback" aria-hidden="true">
             <svg viewBox="0 0 260 300" width="260" height="300" focusable="false">
@@ -176,27 +172,67 @@
         </div>
       </div>
 
-      <div class="jar-beats" data-beats>
-        <article class="jar-beat is-active">
-          <span class="beat-index tabular">[01]</span>
-          <h3>Five percent ceramide complex</h3>
-          <p>Replaces the same lipids your skin barrier is built from, matched to the ratio they naturally occur in skin.</p>
-        </article>
-        <article class="jar-beat">
-          <span class="beat-index tabular">[02]</span>
-          <h3>Panthenol B5 comfort</h3>
-          <p>Calms visible redness within the first hour and helps skin hold water through day three.</p>
-        </article>
-        <article class="jar-beat">
-          <span class="beat-index tabular">[03]</span>
-          <h3>Breathable oat lipid seal</h3>
-          <p>A non-greasy finish that keeps hydration in place without clogging pores or pilling under sunscreen.</p>
-        </article>
-        <article class="jar-beat">
-          <span class="beat-index tabular">[04]</span>
-          <h3>Built for active routines</h3>
-          <p>Fragrance-free, essential-oil-free, vegan, and tested non-comedogenic. Layer it over retinol or exfoliating acids to buffer dryness.</p>
-        </article>
+      <div class="jar-beats-wrap">
+        <div class="container jar-beats-grid">
+          <div class="jar-beats">
+            <article class="jar-beat" data-beat>
+              <span class="beat-index tabular">[01]</span>
+              <h3>Five percent ceramide complex</h3>
+              <p>Replaces the same lipids your skin barrier is built from, matched to the ratio they naturally occur in skin.</p>
+            </article>
+            <article class="jar-beat" data-beat>
+              <span class="beat-index tabular">[02]</span>
+              <h3>Panthenol B5 comfort</h3>
+              <p>Calms visible redness within the first hour and helps skin hold water through day three.</p>
+            </article>
+            <article class="jar-beat" data-beat>
+              <span class="beat-index tabular">[03]</span>
+              <h3>Breathable oat lipid seal</h3>
+              <p>A non-greasy finish that keeps hydration in place without clogging pores or pilling under sunscreen.</p>
+            </article>
+            <article class="jar-beat" data-beat>
+              <span class="beat-index tabular">[04]</span>
+              <h3>Built for active routines</h3>
+              <p>Fragrance-free, essential-oil-free, vegan, and tested non-comedogenic. Layer it over retinol or exfoliating acids to buffer dryness.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="benefits-band" id="benefits-band" aria-label="Core skin benefits">
+      <div class="benefits-viewport">
+        <div class="benefits-fog benefits-fog--top" aria-hidden="true"></div>
+        <div class="container benefits-list">
+          <div class="benefit-item" data-benefit>
+            <h3>Barrier lipid repair</h3>
+            <p>Five percent ceramide complex in the ratio skin naturally carries.</p>
+          </div>
+          <div class="benefit-item" data-benefit>
+            <h3>First-hour redness calm</h3>
+            <p>Panthenol B5 softens visible irritation after application.</p>
+          </div>
+          <div class="benefit-item" data-benefit>
+            <h3>72-hour moisture seal</h3>
+            <p>Above baseline in independent corneometer testing on 33 participants.</p>
+          </div>
+          <div class="benefit-item" data-benefit>
+            <h3>Retinol and acid buffer</h3>
+            <p>Seals serums underneath or layers in the cream, active, cream method.</p>
+          </div>
+        </div>
+        <div class="benefits-fog benefits-fog--bottom" aria-hidden="true"></div>
+      </div>
+
+      <div class="container formula-climax">
+        <h2 data-split>Barrier care that <em>holds</em></h2>
+        <button type="button" class="cta cta--stroke" data-add-bag>
+          <span>Add to bag</span>
+          <span class="cta-arrow" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"></path></svg>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"></path></svg>
+          </span>
+        </button>
       </div>
     </div>
 
@@ -231,9 +267,9 @@
     <div class="container ritual-grid">
       <div class="ritual-copy">
         <p class="eyebrow">Daily routine</p>
-        <h2 id="ritual-heading">Two fingertips, <em>morning and night</em></h2>
+        <h2 id="ritual-heading" data-split>Two fingertips, <em>morning and night</em></h2>
         <p>Warm a pea-sized amount between your fingertips and press over your whole face as the final step of your routine. Because it seals everything underneath, serums go first.</p>
-        <p>No ten-step sequence required. One 50 ml jar lasts about ten weeks used twice daily.</p>
+        <p>One 50 ml jar lasts about ten weeks used twice daily. No ten-step routine needed.</p>
         <button type="button" class="cta cta--light" data-add-bag>
           <span>Add to bag</span>
           <span class="cta-arrow" aria-hidden="true">
@@ -270,61 +306,67 @@
       </div>
 
       <div class="carousel-right">
-        <div>
-          <div class="carousel-toolbar">
-            <span class="carousel-counter tabular" id="ing-counter">01 / 03</span>
-            <div class="carousel-controls">
-              <button type="button" class="icon-btn" id="ing-prev" aria-label="Previous ingredient">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10.5 3.5L6 8l4.5 4.5"></path></svg>
-              </button>
-              <button type="button" class="icon-btn" id="ing-next" aria-label="Next ingredient">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5.5 3.5L10 8l-4.5 4.5"></path></svg>
-              </button>
-            </div>
+        <div class="carousel-toolbar">
+          <div class="odometer tabular" id="ing-counter" aria-label="Ingredient 1 of 3">
+            <span class="odometer-window" aria-hidden="true">
+              <span class="odometer-reel" id="ing-reel">
+                <span>1</span>
+                <span>2</span>
+                <span>3</span>
+              </span>
+            </span>
+            <span aria-hidden="true">/ 3</span>
           </div>
+          <div class="carousel-controls">
+            <button type="button" class="icon-btn" id="ing-prev" aria-label="Previous ingredient">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10.5 3.5L6 8l4.5 4.5"></path></svg>
+            </button>
+            <button type="button" class="icon-btn" id="ing-next" aria-label="Next ingredient">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5.5 3.5L10 8l-4.5 4.5"></path></svg>
+            </button>
+          </div>
+        </div>
 
-          <div aria-live="polite" id="ing-panels">
-            <div class="carousel-copy-panel" data-ing-panel="0">
-              <p class="slide-note tabular">Ingredient 01</p>
-              <h2 id="ingredients-heading">Ceramide <em>Complex 5%</em></h2>
-              <p>The same lipids your barrier is built from, replaced in the same ratio they naturally occur.</p>
-              <p>Paired directly with panthenol and oat lipids inside a fragrance-free vegan base.</p>
-            </div>
-            <div class="carousel-copy-panel" data-ing-panel="1" hidden>
-              <p class="slide-note tabular">Ingredient 02</p>
-              <h2>Panthenol <em>B5</em></h2>
-              <p>Calms visible redness within the first hour and helps skin hold water through day three.</p>
-              <p>Designed for reactive skin routines, including nights with retinol or exfoliating acids.</p>
-            </div>
-            <div class="carousel-copy-panel" data-ing-panel="2" hidden>
-              <p class="slide-note tabular">Ingredient 03</p>
-              <h2>Oat Lipid <em>Extract</em></h2>
-              <p>A breathable, non-greasy seal that keeps the first two ingredients where they belong.</p>
-              <p>Soft enough to wear under SPF during the day without heaviness.</p>
-            </div>
+        <div aria-live="polite" id="ing-panels">
+          <div class="carousel-copy-panel" data-ing-panel="0">
+            <h2 id="ingredients-heading">Ceramide <em>Complex 5%</em></h2>
+            <p>The same lipids your barrier is built from, replaced in the same ratio they naturally occur.</p>
+            <p>Paired directly with panthenol and oat lipids inside a fragrance-free vegan base.</p>
+          </div>
+          <div class="carousel-copy-panel" data-ing-panel="1" hidden>
+            <h2>Panthenol <em>B5</em></h2>
+            <p>Calms visible redness within the first hour and helps skin hold water through day three.</p>
+            <p>Designed for reactive skin routines, including nights with retinol or exfoliating acids.</p>
+          </div>
+          <div class="carousel-copy-panel" data-ing-panel="2" hidden>
+            <h2>Oat Lipid <em>Extract</em></h2>
+            <p>A breathable, non-greasy seal that keeps the first two ingredients where they belong.</p>
+            <p>Soft enough to wear under SPF during the day without heaviness.</p>
           </div>
         </div>
 
         <div class="carousel-tabs" role="group" aria-label="Select ingredient">
-          <button type="button" class="tab-btn" data-ing-tab="0" aria-pressed="true">Ceramides</button>
-          <button type="button" class="tab-btn" data-ing-tab="1" aria-pressed="false">Panthenol</button>
-          <button type="button" class="tab-btn" data-ing-tab="2" aria-pressed="false">Oat lipids</button>
+          <button type="button" class="tab-btn tabular" data-ing-tab="0" aria-pressed="true">01 Ceramides</button>
+          <button type="button" class="tab-btn tabular" data-ing-tab="1" aria-pressed="false">02 Panthenol</button>
+          <button type="button" class="tab-btn tabular" data-ing-tab="2" aria-pressed="false">03 Oat lipids</button>
         </div>
       </div>
     </div>
   </section>
 
   <section class="hydration-portal" id="hydration-scale" aria-labelledby="portal-heading">
-    <div class="container portal-sticky">
-      <p class="eyebrow">Independent corneometer study</p>
-      <div class="portal-svg-wrap" data-portal-svg>
+    <div class="portal-sticky">
+      <div class="portal-act portal-svg-wrap" data-portal-svg>
         <svg viewBox="0 0 640 276" width="640" height="276" role="img" aria-label="72 hours">
           <ellipse class="portal-ring" data-reveal cx="320" cy="138" rx="284" ry="120" pathLength="1"></ellipse>
           <text class="portal-numeral" x="320" y="170" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="184" font-style="italic" font-weight="500" letter-spacing="-7">72h</text>
         </svg>
       </div>
-      <h2 class="portal-statement" id="portal-heading" data-portal-copy>Skin moisture stayed above baseline for <em>72 hours</em> after one application</h2>
-      <p class="portal-sub">Measured on 33 participants in independent corneometer testing.</p>
+      <div class="portal-act portal-act--statement" data-portal-copy>
+        <p class="eyebrow">Independent corneometer study</p>
+        <h2 class="portal-statement" id="portal-heading">72 hours of sustained barrier hydration</h2>
+        <p class="portal-sub">Measured on 33 participants after one application.</p>
+      </div>
     </div>
   </section>
 
@@ -333,7 +375,7 @@
       <div class="science-row">
         <div>
           <p class="eyebrow">Clinical results</p>
-          <h2 class="science-heading" id="science-heading">Why the <em>formula</em> holds</h2>
+          <h2 class="science-heading" id="science-heading" data-split>Why the <em>formula</em> holds</h2>
         </div>
         <div class="science-media">
           <img src="images/swatch.webp" alt="Swatch smear of Halo Skin Barrier Cream on warm beige surface" width="1100" height="880" loading="lazy" decoding="async">
@@ -344,7 +386,7 @@
         <div class="study-notes-wrap">
           <button type="button" class="study-notes-btn" id="study-toggle" aria-expanded="false" aria-controls="study-popover">
             <span>Study notes</span>
-            <span aria-hidden="true">?</span>
+            <span class="study-q-circle" aria-hidden="true">?</span>
           </button>
           <div class="study-popover" id="study-popover" hidden>
             <p>Independent corneometer testing measured skin moisture on 33 participants after one application of Barrier Cream.</p>
@@ -353,19 +395,19 @@
         </div>
 
         <div class="metrics-grid">
-          <div class="metric-item">
+          <div>
             <div class="metric-value tabular" data-count-to="72" data-count-suffix=" hrs">72 hrs</div>
             <p class="metric-label">Moisture stayed above baseline after one application.</p>
           </div>
-          <div class="metric-item">
+          <div>
             <div class="metric-value tabular" data-count-to="33">33</div>
             <p class="metric-label">Participants in the independent corneometer study.</p>
           </div>
-          <div class="metric-item">
+          <div>
             <div class="metric-value tabular" data-count-to="96" data-count-suffix="%">96%</div>
             <p class="metric-label">Share of reviewers who said they would repurchase.</p>
           </div>
-          <div class="metric-item">
+          <div>
             <div class="metric-value tabular" data-count-to="4.9" data-count-decimals="1" data-count-suffix=" / 5">4.9 / 5</div>
             <p class="metric-label">Average rating across 1,248 reviews.</p>
           </div>
@@ -378,7 +420,7 @@
     <div class="container reviews-grid">
       <div class="reviews-left">
         <p class="eyebrow">Customer feedback</p>
-        <h2 id="reviews-heading">1,248 <em>reviews</em></h2>
+        <h2 id="reviews-heading" data-split>1,248 <em>reviews</em></h2>
         <p class="reviews-summary tabular">4.9 average, 96% would repurchase.</p>
         <div class="reviews-controls">
           <button type="button" class="icon-btn" id="rev-prev" aria-label="Previous review">
@@ -415,14 +457,8 @@
     <div class="container faq-grid">
       <div class="faq-aside">
         <p class="eyebrow">FAQ</p>
-        <h2 id="faq-heading">Before you <em>order</em></h2>
-        <a class="cta cta--stroke" href="faq.html">
-          <span>Read all answers</span>
-          <span class="cta-arrow" aria-hidden="true">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"></path></svg>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"></path></svg>
-          </span>
-        </a>
+        <h2 id="faq-heading" data-split>Before you <em>order</em></h2>
+        <a class="text-link" href="faq.html">Read all six answers</a>
       </div>
 
       <div class="faq-list">
@@ -476,7 +512,7 @@
     <div class="container closing-grid">
       <div class="closing-copy">
         <p class="eyebrow">Small-batch production</p>
-        <h2 id="order-heading">Your barrier, <em>back on duty</em></h2>
+        <h2 id="order-heading" data-split>Your barrier, <em>back on duty</em></h2>
         <p>In stock now. We make Barrier Cream in small batches six weeks apart, and the last restock sold through in eleven days.</p>
         <button type="button" class="cta cta--light cta--wide" data-add-bag>
           <span>Add to bag</span>
@@ -495,26 +531,35 @@
     <div class="footer-row">
       <div class="footer-brand">
         <a class="brand-mark" href="#top" aria-label="Back to top, Halo Skin">
-          <svg viewBox="0 0 160 40" width="144" height="36" role="img" aria-hidden="true" focusable="false">
+          <svg viewBox="0 0 160 40" width="146" height="36" role="img" aria-hidden="true" focusable="false">
             <ellipse class="brand-halo" cx="76" cy="10" rx="18" ry="4.5" transform="rotate(-8 76 10)" pathLength="1"></ellipse>
-            <text x="0" y="30" fill="currentColor" font-family="Cormorant Garamond, Georgia, serif" font-size="22" font-weight="500" letter-spacing="3.5">HALO SKIN</text>
+            <text x="0" y="30" fill="currentColor" font-family="Cormorant Garamond, Georgia, serif" font-size="22" font-weight="600" letter-spacing="3.5">HALO SKIN</text>
           </svg>
         </a>
         <p>Free shipping over $50, dispatched within 48 hours. 30-day empty-jar returns on Barrier Cream.</p>
       </div>
 
-      <div class="footer-specs" aria-label="Order terms">
-        <div class="spec-tile">
-          <strong class="tabular">$50+</strong>
-          <span>Free shipping threshold</span>
+      <div class="footer-gallery" aria-label="Order terms">
+        <div class="footer-tile">
+          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="4" y="10" width="28" height="18"></rect><path d="M4 15h28"></path></svg>
+          <div class="footer-tile-meta">
+            <strong class="tabular">$50+</strong>
+            <span>Free shipping</span>
+          </div>
         </div>
-        <div class="spec-tile">
-          <strong class="tabular">48 hrs</strong>
-          <span>Dispatch window</span>
+        <div class="footer-tile">
+          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="18" cy="18" r="13"></circle><path d="M18 10v8l5 3"></path></svg>
+          <div class="footer-tile-meta">
+            <strong class="tabular">48 hrs</strong>
+            <span>Dispatch window</span>
+          </div>
         </div>
-        <div class="spec-tile">
-          <strong class="tabular">30 days</strong>
-          <span>Empty-jar returns</span>
+        <div class="footer-tile">
+          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><ellipse cx="18" cy="12" rx="10" ry="3.5"></ellipse><path d="M8 12v14c0 2 4.5 3.5 10 3.5s10-1.5 10-3.5V12"></path></svg>
+          <div class="footer-tile-meta">
+            <strong class="tabular">30 days</strong>
+            <span>Empty-jar returns</span>
+          </div>
         </div>
       </div>
     </div>
@@ -538,7 +583,7 @@
           <ul>
             <li><a href="#product">Barrier Cream</a></li>
             <li><a href="#texture">Texture</a></li>
-            <li><a href="#formula">Formulation</a></li>
+            <li><a href="#formula">Formula</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -562,7 +607,16 @@
 
     <div class="footer-bottom">
       <p>&copy; <span data-current-year>2027</span> Halo Skin. A WAYYSTAR Technologies concept.</p>
-      <p>Concept store. Checkout unavailable.</p>
+      <div class="footer-bottom-meta">
+        <span>Concept store. Checkout unavailable.</span>
+        <button type="button" class="motion-btn" data-motion-toggle aria-pressed="false" aria-label="Pause motion">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+            <rect class="motion-icon-pause-a" x="3" y="2.5" width="3.5" height="11"></rect>
+            <rect class="motion-icon-pause-b" x="9.5" y="2.5" width="3.5" height="11"></rect>
+          </svg>
+          <span data-motion-label>Pause motion</span>
+        </button>
+      </div>
     </div>
   </div>
 </footer>
