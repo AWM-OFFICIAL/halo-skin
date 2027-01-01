@@ -26,7 +26,8 @@ function check(name, ok, detail = '') {
 // 1. Reference leftovers check
 const leftoverTerms = [
   'duyu', 'dops', 'thyroid', 'endocrine', 'modern gothic',
-  'plantin', 'playfair', 'lenis', 'swiper', 'gsap', '800 million'
+  'plantin', 'playfair', 'lenis', 'swiper', 'gsap', '800 million',
+  'temrysh', 'artem', 'gavrysh', 'starting in the noise', 'finding the core'
 ];
 const leftoverHits = [];
 for (const file of textFiles) {
@@ -107,7 +108,7 @@ for (const file of htmlFiles) {
   const html = contents[file];
   const imgTags = [...html.matchAll(/<img\b[^>]*>/gi)].map(m => m[0]);
   if (imgTags.length === 0) imgIssues.push(`${file}:no-images`);
-  const heroSrc = file === 'index.html' ? 'images/product-hero.webp' : 'images/swatch.webp';
+  const heroSrc = file === 'index.html' ? 'images/product-open.webp' : 'images/swatch.webp';
   let sawHero = false;
 
   for (const tag of imgTags) {
@@ -355,7 +356,12 @@ const contrastPairs = [
   ['--border-control-dark', '--surface-dark', 3.0],
   ['--focus-ring', '--surface-canvas', 3.0],
   ['--focus-ring', '--surface-sage', 3.0],
-  ['--focus-ring-dark', '--surface-dark', 3.0]
+  ['--focus-ring-dark', '--surface-dark', 3.0],
+  ['--ink-hero', '--surface-hero', 4.5],
+  ['--ink-hero-muted', '--surface-hero', 4.5],
+  ['--accent-gold-dark', '--surface-hero', 4.5],
+  ['--border-hero-control', '--surface-hero', 3.0],
+  ['--focus-ring-dark', '--surface-hero', 3.0]
 ];
 const contrastFails = [];
 for (const [fgTok, bgTok, min] of contrastPairs) {

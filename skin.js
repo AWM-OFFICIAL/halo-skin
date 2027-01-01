@@ -550,35 +550,18 @@
     });
   }
 
-  /* Hero interactive Formula Lens */
-  var lensButtons = qsa('[data-lens-idx]');
-  var lensNote = qs('#hero-lens-note');
-  var heroStage = qs('[data-hero-stage]');
-  var lensData = [
-    { note: 'Barrier lipids matched to skin\'s natural ratio.', scale: '1', rot: '0deg' },
-    { note: 'Calms visible redness within the first hour.', scale: '1.035', rot: '9deg' },
-    { note: 'Breathable seal that layers under daily SPF.', scale: '1.06', rot: '-10deg' }
-  ];
-  if (lensButtons.length && lensNote && heroStage) {
-    lensButtons.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var idx = clamp(parseInt(btn.getAttribute('data-lens-idx'), 10) || 0, 0, lensData.length - 1);
-        lensButtons.forEach(function (b, i) {
-          b.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
-        });
-        lensNote.textContent = lensData[idx].note;
-        if (!isMotionPaused()) {
-          heroStage.style.setProperty('--lens-scale', lensData[idx].scale);
-          heroStage.style.setProperty('--arc-rot', lensData[idx].rot);
-        }
-      });
-    });
-  }
-
-  /* Single unified requestAnimationFrame scroll loop
-     All DOM geometry reads execute strictly before any DOM or canvas writes. */
+  /* Hero 3-act interactive dark-room lipid & moisture canvas */
   var heroSection = qs('#product');
-  var heroEditorial = qs('[data-hero-editorial]');
+  var heroViewport = qs('[data-hero-viewport]');
+  var heroCanvas = qs('#hero-canvas');
+  var heroTitleItems = qsa('[data-hero-title]');
+  var heroNoteItems = qsa('[data-hero-note]');
+  var heroRailItems = qsa('[data-hero-act]');
+  var heroProgSegs = qsa('[data-hero-prog]');
+  var heroPrevBtn = qs('#hero-prev');
+  var heroNextBtn = qs('#hero-next');
+  var heroNextLabel = qs('#hero-next-label');
+
   var textureSection = qs('#texture');
   var curtainEl = qs('[data-curtain]');
   var curtainImg = curtainEl ? qs('img', curtainEl) : null;
@@ -591,45 +574,387 @@
   var closingBg = qs('[data-closing-bg]');
   var footerInner = qs('[data-footer-inner]');
 
-  var targetY = window.scrollY || 0;
-  var smoothY = targetY;
-  var targetPx = 0;
-  var targetPy = 0;
-  var smoothPx = 0;
-  var smoothPy = 0;
-  var prevScrollY = targetY;
-  var rafId = 0;
+  var heroCtx = heroCanvas ? heroCanvas.getContext('2d') : null;
+  var heroW = 0;
+  var heroH = 0;
+  var heroDpr = 1;
+  var heroManualAct = 0;
+  var heroTargetS = 0;
+  var heroSmoothS = 0;
+  var heroActiveAct = -1;
+  var heroTime = 0;
+  var heroSprites = [];
+  var heroParticles = [];
+  var orbX = 0.62;
+  var orbY = 0.48;
+  var orbVx = 0;
+  var orbVy = 0;
+  var ptrNormX = 0.62;
+  var ptrNormY = 0.46;
+  var ptrActive = false;
 
-  if (heroStage) {
-    heroStage.addEventListener('pointermove', function (event) {
-      if (isMotionPaused() || window.innerWidth < 1024) return;
-      var rect = heroStage.getBoundingClientRect();
-      var nx = (event.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
-      var ny = (event.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
-      targetPx = clamp(nx * -20, -10, 10);
-      targetPy = clamp(ny * -16, -8, 8);
-      wakeScrollLoop();
+  var heroNextNames = ['Next: Barrier', 'Next: Seal', 'Explore texture'];
+  var heroBgStops = [
+    [7, 10, 15],
+    [10, 16, 19],
+    [5, 7, 9]
+  ];
+
+  function buildDropletSprite(kind) {
+    var sz = 128;
+    var c = document.createElement('canvas');
+    c.width = sz;
+    c.height = sz;
+    var g = c.getContext('2d');
+    var cx = sz * 0.5;
+    var r = sz * 0.46;
+
+    /* Base refractive body */
+    var base = g.createRadialGradient(cx - r * 0.24, cx - r * 0.24, r * 0.08, cx, cx, r);
+    if (kind === 0) {
+      base.addColorStop(0, 'rgba(255, 240, 210, 0.92)');
+      base.addColorStop(0.35, 'rgba(209, 174, 118, 0.48)');
+      base.addColorStop(0.76, 'rgba(64, 48, 30, 0.42)');
+      base.addColorStop(1, 'rgba(224, 190, 123, 0.72)');
+    } else if (kind === 1) {
+      base.addColorStop(0, 'rgba(232, 246, 255, 0.9)');
+      base.addColorStop(0.38, 'rgba(132, 174, 218, 0.45)');
+      base.addColorStop(0.78, 'rgba(22, 34, 52, 0.52)');
+      base.addColorStop(1, 'rgba(176, 214, 248, 0.68)');
+    } else {
+      base.addColorStop(0, 'rgba(182, 198, 218, 0.56)');
+      base.addColorStop(0.45, 'rgba(42, 54, 72, 0.52)');
+      base.addColorStop(0.84, 'rgba(12, 16, 24, 0.72)');
+      base.addColorStop(1, 'rgba(164, 188, 216, 0.36)');
+    }
+    g.fillStyle = base;
+    g.beginPath();
+    g.arc(cx, cx, r, 0, Math.PI * 2);
+    g.fill();
+
+    /* Crisp upper-left specular highlight */
+    var spec = g.createRadialGradient(cx - r * 0.34, cx - r * 0.36, 0, cx - r * 0.34, cx - r * 0.36, r * 0.42);
+    spec.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+    spec.addColorStop(0.35, 'rgba(255, 255, 255, 0.35)');
+    spec.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    g.fillStyle = spec;
+    g.beginPath();
+    g.arc(cx, cx, r, 0, Math.PI * 2);
+    g.fill();
+
+    /* Bottom internal bounce rim */
+    var bounce = g.createRadialGradient(cx + r * 0.25, cx + r * 0.38, 0, cx + r * 0.25, cx + r * 0.38, r * 0.48);
+    bounce.addColorStop(0, kind === 0 ? 'rgba(248, 218, 162, 0.52)' : 'rgba(170, 214, 255, 0.46)');
+    bounce.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    g.fillStyle = bounce;
+    g.beginPath();
+    g.arc(cx, cx, r, 0, Math.PI * 2);
+    g.fill();
+
+    return c;
+  }
+
+  function initHeroCanvas() {
+    if (!heroCanvas || !heroCtx || !heroViewport) return;
+    heroSprites = [buildDropletSprite(0), buildDropletSprite(1), buildDropletSprite(2)];
+    var count = window.innerWidth < 1024 ? 120 : 220;
+    heroParticles = [];
+    var golden = Math.PI * (3 - Math.sqrt(5));
+    for (var i = 0; i < count; i++) {
+      var u = (i + 0.5) / count;
+      var phi = Math.acos(1 - 2 * u);
+      var theta = golden * i;
+      var rCore = 0.21 + (i % 7) * 0.012;
+      heroParticles.push({
+        /* Act 0 flock positions (3D normalized around origin) */
+        fx: (Math.sin(i * 12.9898) * 0.5 + Math.cos(i * 4.13) * 0.5) * 0.9,
+        fy: (Math.sin(i * 7.21) * 0.5 + Math.cos(i * 3.17) * 0.5) * 0.58,
+        fz: Math.sin(i * 19.31) * 0.85,
+        /* Act 1 Fibonacci spherical core positions */
+        cx: Math.sin(phi) * Math.cos(theta) * rCore,
+        cy: Math.cos(phi) * rCore,
+        cz: Math.sin(phi) * Math.sin(theta) * rCore,
+        size: 0.45 + ((i * 37) % 100) / 100 * 1.15,
+        kind: i % 5 === 0 ? 0 : (i % 3 === 0 ? 2 : 1),
+        phase: (i * 1.618) % (Math.PI * 2)
+      });
+    }
+    sizeHeroCanvas();
+  }
+
+  function sizeHeroCanvas() {
+    if (!heroCanvas || !heroViewport || !heroCtx) return;
+    var rect = heroViewport.getBoundingClientRect();
+    heroW = Math.max(1, Math.round(rect.width));
+    heroH = Math.max(1, Math.round(rect.height));
+    heroDpr = Math.min(window.devicePixelRatio || 1, 2);
+    heroCanvas.width = Math.round(heroW * heroDpr);
+    heroCanvas.height = Math.round(heroH * heroDpr);
+    heroCtx.setTransform(heroDpr, 0, 0, heroDpr, 0, 0);
+  }
+
+  function setHeroActUI(act) {
+    if (act === heroActiveAct) return;
+    heroActiveAct = act;
+    heroTitleItems.forEach(function (el, i) {
+      el.classList.toggle('is-active', i === act);
+      el.classList.toggle('is-past', i < act);
+      if (i === 0) {
+        el.removeAttribute('aria-hidden');
+      } else {
+        el.setAttribute('aria-hidden', i === act ? 'false' : 'true');
+      }
     });
-    heroStage.addEventListener('pointerleave', function () {
-      targetPx = 0;
-      targetPy = 0;
-      wakeScrollLoop();
+    heroNoteItems.forEach(function (el, i) {
+      el.classList.toggle('is-active', i === act);
+      el.setAttribute('aria-hidden', i === act ? 'false' : 'true');
+    });
+    heroRailItems.forEach(function (el, i) {
+      el.classList.toggle('is-active', i === act);
+      el.setAttribute('aria-pressed', i === act ? 'true' : 'false');
+    });
+    heroProgSegs.forEach(function (el, i) {
+      el.classList.toggle('is-active', i === act);
+      el.classList.toggle('is-done', i < act);
+    });
+    if (heroPrevBtn) {
+      heroPrevBtn.disabled = act === 0;
+    }
+    if (heroNextLabel) {
+      heroNextLabel.textContent = heroNextNames[act] || 'Explore texture';
+    }
+  }
+
+  function jumpToHeroAct(act) {
+    var clamped = clamp(act, 0, 2);
+    heroManualAct = clamped;
+    if (window.innerWidth >= 1024 && heroSection) {
+      var span = Math.max(1, heroSection.offsetHeight - window.innerHeight);
+      var targetTop = heroSection.offsetTop + (clamped / 2) * span;
+      window.scrollTo({ top: targetTop, behavior: isMotionPaused() ? 'auto' : 'smooth' });
+    } else {
+      heroTargetS = clamped;
+      setHeroActUI(clamped);
+    }
+    wakeScrollLoop();
+  }
+
+  heroRailItems.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      jumpToHeroAct(parseInt(btn.getAttribute('data-hero-act'), 10) || 0);
+    });
+  });
+  if (heroPrevBtn) {
+    heroPrevBtn.addEventListener('click', function () { jumpToHeroAct(heroManualAct - 1); });
+  }
+  if (heroNextBtn) {
+    heroNextBtn.addEventListener('click', function () {
+      if (heroManualAct < 2) {
+        jumpToHeroAct(heroManualAct + 1);
+      } else if (textureSection) {
+        window.scrollTo({
+          top: textureSection.getBoundingClientRect().top + window.scrollY,
+          behavior: isMotionPaused() ? 'auto' : 'smooth'
+        });
+      }
     });
   }
 
+  if (heroViewport) {
+    heroViewport.addEventListener('pointermove', function (event) {
+      if (isMotionPaused() || window.innerWidth < 1024) return;
+      var rect = heroViewport.getBoundingClientRect();
+      ptrNormX = clamp((event.clientX - rect.left) / Math.max(1, rect.width), 0.12, 0.88);
+      ptrNormY = clamp((event.clientY - rect.top) / Math.max(1, rect.height), 0.14, 0.82);
+      ptrActive = true;
+      wakeScrollLoop();
+    });
+    heroViewport.addEventListener('pointerleave', function () {
+      ptrActive = false;
+    });
+  }
+
+  function renderHeroCanvas(S, t) {
+    if (!heroCtx || !heroW || !heroH || !heroSprites.length) return;
+    var ctx = heroCtx;
+    ctx.clearRect(0, 0, heroW, heroH);
+
+    var isMobile = heroW < 1024;
+    var centerX = isMobile ? heroW * 0.52 : heroW * 0.62;
+    var centerY = isMobile ? heroH * 0.66 : heroH * 0.52;
+    var unit = Math.min(heroW, heroH);
+
+    /* Act blending weights */
+    var coreW = clamp(1 - Math.abs(S - 1), 0, 1);
+    var smoothCore = coreW * coreW * (3 - 2 * coreW);
+    var sealW = clamp((S - 1) / 1, 0, 1);
+    var smoothSeal = sealW * sealW * (3 - 2 * sealW);
+    var flockW = 1 - clamp(S, 0, 1);
+    var smoothFlock = flockW * flockW * (3 - 2 * flockW);
+
+    /* Spring-damped luminous orb */
+    var aimX = ptrActive && !isMobile ? ptrNormX : (centerX / heroW) + Math.sin(t * 0.55) * 0.055;
+    var aimY = ptrActive && !isMobile ? ptrNormY : (centerY / heroH) + Math.cos(t * 0.42) * 0.04;
+    orbVx = (orbVx + (aimX - orbX) * 0.032) * 0.82;
+    orbVy = (orbVy + (aimY - orbY) * 0.032) * 0.82;
+    orbX += orbVx;
+    orbY += orbVy;
+
+    var ox = orbX * heroW;
+    var oy = orbY * heroH;
+    var horizonY = isMobile ? heroH * 0.84 : heroH * 0.74;
+
+    /* Horizon atmospheric sheen */
+    var hGrad = ctx.createRadialGradient(centerX, horizonY, 0, centerX, horizonY, unit * 0.9);
+    hGrad.addColorStop(0, 'rgba(136, 174, 214, ' + (0.14 * (1 - smoothSeal * 0.55)).toFixed(3) + ')');
+    hGrad.addColorStop(0.55, 'rgba(30, 44, 66, 0.08)');
+    hGrad.addColorStop(1, 'rgba(7, 10, 15, 0)');
+    ctx.fillStyle = hGrad;
+    ctx.fillRect(0, 0, heroW, heroH);
+
+    /* Primary ambient light orb behind particles */
+    var orbRad = unit * (0.28 + smoothCore * 0.08);
+    var oGrad = ctx.createRadialGradient(ox, oy, 0, ox, oy, orbRad);
+    oGrad.addColorStop(0, 'rgba(255, 252, 244, ' + (0.85 * (1 - smoothSeal * 0.7)).toFixed(3) + ')');
+    oGrad.addColorStop(0.18, 'rgba(182, 216, 255, ' + (0.48 * (1 - smoothSeal * 0.6)).toFixed(3) + ')');
+    oGrad.addColorStop(0.45, 'rgba(224, 190, 123, ' + (0.18 * (smoothCore + 0.4)).toFixed(3) + ')');
+    oGrad.addColorStop(1, 'rgba(7, 10, 15, 0)');
+    ctx.fillStyle = oGrad;
+    ctx.beginPath();
+    ctx.arc(ox, oy, orbRad, 0, Math.PI * 2);
+    ctx.fill();
+
+    /* Mirrored water reflection of the light orb (strongest in Act 0) */
+    if (smoothFlock > 0.05) {
+      var refY = horizonY + (horizonY - oy) * 0.42;
+      var refGrad = ctx.createRadialGradient(ox, refY, 0, ox, refY, unit * 0.16);
+      refGrad.addColorStop(0, 'rgba(210, 232, 255, ' + (0.36 * smoothFlock).toFixed(3) + ')');
+      refGrad.addColorStop(0.45, 'rgba(148, 184, 224, ' + (0.12 * smoothFlock).toFixed(3) + ')');
+      refGrad.addColorStop(1, 'rgba(7, 10, 15, 0)');
+      ctx.save();
+      ctx.translate(ox, refY);
+      ctx.scale(1.6, 0.45);
+      ctx.translate(-ox, -refY);
+      ctx.fillStyle = refGrad;
+      ctx.beginPath();
+      ctx.arc(ox, refY, unit * 0.16, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    /* Act 0 & Act 1: 3D depth-sorted lipid and moisture spheres */
+    var pAlpha = 1 - smoothSeal * 0.88;
+    if (pAlpha > 0.02) {
+      var rotY = t * 0.24 + (ptrNormX - 0.5) * 0.45;
+      var cosR = Math.cos(rotY);
+      var sinR = Math.sin(rotY);
+      var drawList = [];
+
+      for (var i = 0; i < heroParticles.length; i++) {
+        var p = heroParticles[i];
+        var driftX = p.fx + Math.sin(t * 0.35 + p.phase) * 0.055;
+        var driftY = p.fy + Math.cos(t * 0.28 + p.phase) * 0.045;
+        var driftZ = p.fz + Math.sin(t * 0.22 + p.phase * 1.3) * 0.06;
+
+        var bx = driftX * (1 - smoothCore) + p.cx * smoothCore;
+        var by = driftY * (1 - smoothCore) + p.cy * smoothCore;
+        var bz = driftZ * (1 - smoothCore) + p.cz * smoothCore;
+
+        /* Softly pull inward during transition into Act 2 dewdrop */
+        var shrink = 1 - smoothSeal * 0.55;
+        bx *= shrink;
+        by *= shrink;
+        bz *= shrink;
+
+        var rx = bx * cosR - bz * sinR;
+        var rz = bx * sinR + bz * cosR;
+        var persp = 1.65 / (1.85 + rz);
+        var sx = centerX + rx * unit * 0.82 * persp;
+        var sy = centerY + by * unit * 0.72 * persp;
+        var sr = p.size * unit * 0.021 * persp * (1 + smoothCore * 0.28);
+
+        if (sr < 1 || sx < -sr || sx > heroW + sr || sy < -sr || sy > heroH + sr) continue;
+        drawList.push({ x: sx, y: sy, z: rz, r: sr, kind: p.kind });
+      }
+
+      drawList.sort(function (a, b) { return b.z - a.z; });
+      for (var j = 0; j < drawList.length; j++) {
+        var d = drawList[j];
+        var depthFade = clamp(0.95 - d.z * 0.32, 0.25, 1);
+        ctx.globalAlpha = depthFade * pAlpha;
+        ctx.drawImage(heroSprites[d.kind], d.x - d.r, d.y - d.r, d.r * 2, d.r * 2);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    /* Act 2: Sculpted translucent liquid cushion and luminous floor caustics */
+    if (smoothSeal > 0.04) {
+      var blobX = centerX + (ptrNormX - 0.62) * 34;
+      var blobY = centerY - unit * 0.04 + Math.sin(t * 0.7) * 8;
+      var br = unit * (0.16 + smoothSeal * 0.085);
+
+      /* Caustic horizon rings */
+      var cY = horizonY + unit * 0.06;
+      ctx.save();
+      ctx.globalAlpha = smoothSeal * 0.55;
+      for (var c = 0; c < 4; c++) {
+        var phase = ((t * 0.18 + c * 0.25) % 1);
+        var rxC = unit * (0.1 + phase * 0.34);
+        var ryC = rxC * 0.22;
+        ctx.strokeStyle = c % 2 === 0 ? 'rgba(182, 218, 255, ' + (0.65 * (1 - phase)).toFixed(3) + ')' : 'rgba(224, 190, 123, ' + (0.52 * (1 - phase)).toFixed(3) + ')';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.ellipse(blobX, cY, rxC, ryC, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      /* Organic liquid contour */
+      ctx.save();
+      ctx.globalAlpha = smoothSeal;
+      ctx.beginPath();
+      var steps = 64;
+      for (var s = 0; s <= steps; s++) {
+        var ang = (s / steps) * Math.PI * 2;
+        var wobble = 1 + 0.055 * Math.sin(ang * 3 + t * 0.85) + 0.032 * Math.cos(ang * 5 - t * 0.65);
+        var px = blobX + Math.cos(ang) * br * wobble;
+        var py = blobY + Math.sin(ang) * br * 0.92 * wobble;
+        if (s === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+
+      var bFill = ctx.createRadialGradient(blobX - br * 0.28, blobY - br * 0.32, br * 0.05, blobX, blobY, br * 1.15);
+      bFill.addColorStop(0, 'rgba(202, 224, 248, 0.54)');
+      bFill.addColorStop(0.28, 'rgba(42, 62, 92, 0.68)');
+      bFill.addColorStop(0.72, 'rgba(12, 18, 28, 0.86)');
+      bFill.addColorStop(1, 'rgba(182, 212, 242, 0.48)');
+      ctx.fillStyle = bFill;
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(224, 236, 250, 0.36)';
+      ctx.lineWidth = 1.25;
+      ctx.stroke();
+
+      /* Soft champagne-white specular pools inside the cushion */
+      var bSpec = ctx.createRadialGradient(blobX - br * 0.26, blobY - br * 0.3, 0, blobX - br * 0.26, blobY - br * 0.3, br * 0.55);
+      bSpec.addColorStop(0, 'rgba(255, 252, 244, 0.82)');
+      bSpec.addColorStop(0.32, 'rgba(196, 226, 255, 0.28)');
+      bSpec.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = bSpec;
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  /* Single unified requestAnimationFrame scroll and hero canvas loop
+     All DOM geometry reads execute strictly before any DOM or canvas writes. */
+  var targetY = window.scrollY || 0;
+  var smoothY = targetY;
+  var prevScrollY = targetY;
+  var rafId = 0;
+
   function resetScrollStyles() {
-    if (heroEditorial) {
-      heroEditorial.style.removeProperty('--hero-editorial-y');
-      heroEditorial.style.removeProperty('--hero-editorial-op');
-    }
-    if (heroStage) {
-      heroStage.style.removeProperty('--hero-px');
-      heroStage.style.removeProperty('--hero-py');
-      heroStage.style.removeProperty('--hero-scroll-y');
-      heroStage.style.removeProperty('--hero-scroll-scale');
-      heroStage.style.removeProperty('--lens-scale');
-      heroStage.style.removeProperty('--arc-rot');
-    }
     if (curtainEl) curtainEl.style.removeProperty('--curtain-inset');
     if (textureSection) textureSection.style.removeProperty('--curtain-progress');
     if (curtainImg) {
@@ -654,6 +979,9 @@
     }
     if (closingBg) closingBg.style.removeProperty('--closing-shift');
     if (footerInner) footerInner.style.removeProperty('--footer-shift');
+    if (heroSection) {
+      renderHeroCanvas(heroManualAct, 0.4);
+    }
   }
 
   function readLayout() {
@@ -675,17 +1003,49 @@
   }
 
   function applyFrame(m) {
-    /* Header scroll-morph state */
+    /* Header state: dark transparent over hero, frosted white elsewhere */
+    var drawerOpen = mobileDrawer && mobileDrawer.classList.contains('is-open');
+    var overHero = Boolean(m.heroRect && m.heroRect.bottom > 84 && !drawerOpen);
     if (header) {
-      var scrolled = m.rawY > 40;
-      header.classList.toggle('is-scrolled', scrolled);
-      var drawerOpen = mobileDrawer && mobileDrawer.classList.contains('is-open');
-      if (!drawerOpen && m.rawY > 180 && m.rawY > prevScrollY + 4) {
+      header.classList.toggle('is-over-hero', overHero);
+      header.classList.toggle('is-scrolled', !overHero && m.rawY > 40);
+      if (!drawerOpen && m.rawY > 180 && m.rawY > prevScrollY + 4 && !overHero) {
         header.classList.add('is-hidden');
-      } else if (m.rawY < prevScrollY - 4 || m.rawY <= 120) {
+      } else if (m.rawY < prevScrollY - 4 || m.rawY <= 120 || overHero) {
         header.classList.remove('is-hidden');
       }
       prevScrollY = m.rawY;
+    }
+
+    var heroVisible = Boolean(m.heroRect && m.heroRect.bottom > 0 && m.heroRect.top < m.vh);
+    if (heroSection && heroVisible) {
+      if (m.vw >= 1024) {
+        var hSpan = Math.max(1, m.heroRect.height - m.vh);
+        heroTargetS = clamp((-m.heroRect.top) / hSpan, 0, 1) * 2;
+      } else {
+        heroTargetS = heroManualAct;
+      }
+      heroSmoothS += (heroTargetS - heroSmoothS) * (isMotionPaused() ? 1 : 0.12);
+      var actIdx = clamp(Math.round(heroTargetS), 0, 2);
+      heroManualAct = actIdx;
+      setHeroActUI(actIdx);
+
+      /* Interpolate dark canvas ground across acts */
+      var seg = Math.min(1, Math.floor(heroSmoothS));
+      var frac = clamp(heroSmoothS - seg, 0, 1);
+      var c0 = heroBgStops[seg];
+      var c1 = heroBgStops[Math.min(2, seg + 1)];
+      var bgR = Math.round(c0[0] + (c1[0] - c0[0]) * frac);
+      var bgG = Math.round(c0[1] + (c1[1] - c0[1]) * frac);
+      var bgB = Math.round(c0[2] + (c1[2] - c0[2]) * frac);
+      if (heroViewport) {
+        heroViewport.style.setProperty('--hero-bg', 'rgb(' + bgR + ',' + bgG + ',' + bgB + ')');
+      }
+
+      if (!isMotionPaused()) {
+        heroTime += 0.016;
+      }
+      renderHeroCanvas(heroSmoothS, heroTime);
     }
 
     if (isMotionPaused()) {
@@ -694,21 +1054,6 @@
     }
 
     var dampDelta = smoothY - targetY;
-
-    /* Section 1: Hero scroll-out handoff and damped pointer depth */
-    if (m.heroRect && m.vw >= 1024) {
-      var hProg = clamp((-m.heroRect.top) / Math.max(1, m.heroRect.height), 0, 1);
-      if (heroEditorial) {
-        heroEditorial.style.setProperty('--hero-editorial-y', (hProg * 36).toFixed(2) + 'px');
-        heroEditorial.style.setProperty('--hero-editorial-op', (1 - hProg * 0.45).toFixed(3));
-      }
-      if (heroStage) {
-        heroStage.style.setProperty('--hero-px', smoothPx.toFixed(2) + 'px');
-        heroStage.style.setProperty('--hero-py', smoothPy.toFixed(2) + 'px');
-        heroStage.style.setProperty('--hero-scroll-y', (hProg * 44).toFixed(2) + 'px');
-        heroStage.style.setProperty('--hero-scroll-scale', (1 + hProg * 0.05).toFixed(4));
-      }
-    }
 
     /* Section 2: 100svh expanding curtain with deep parallax and ring progress */
     if (m.curtainRect && curtainEl && curtainImg) {
@@ -795,13 +1140,11 @@
     rafId = 0;
     targetY = window.scrollY || 0;
     smoothY += (targetY - smoothY) * 0.14;
-    smoothPx += (targetPx - smoothPx) * 0.1;
-    smoothPy += (targetPy - smoothPy) * 0.1;
     var metrics = readLayout();
     applyFrame(metrics);
+    var heroOnScreen = Boolean(metrics.heroRect && metrics.heroRect.bottom > 0 && metrics.heroRect.top < metrics.vh);
     var movingScroll = Math.abs(targetY - smoothY) > 0.35;
-    var movingPointer = Math.abs(targetPx - smoothPx) > 0.1 || Math.abs(targetPy - smoothPy) > 0.1;
-    if (!isMotionPaused() && (movingScroll || movingPointer)) {
+    if (!isMotionPaused() && (movingScroll || heroOnScreen)) {
       rafId = requestAnimationFrame(tick);
     }
   }
@@ -818,10 +1161,12 @@
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () {
       if (jar) jar.resize();
+      sizeHeroCanvas();
       wakeScrollLoop();
     }, 120);
   });
 
+  initHeroCanvas();
   initJar();
   wakeScrollLoop();
 })();
