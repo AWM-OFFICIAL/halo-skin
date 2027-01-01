@@ -3,69 +3,322 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FAQ — Halo Skin</title>
-<meta name="description" content="Halo Skin FAQ: how to use Barrier Cream, what's inside, shipping and returns.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%233D332B'/><ellipse cx='32' cy='20' rx='16' ry='6' fill='none' stroke='%23C9A15C' stroke-width='3'/><rect x='22' y='30' width='20' height='18' rx='5' fill='%23F4DFD0'/></svg>">
+<title>FAQ | Halo Skin</title>
+<meta name="description" content="Halo Skin FAQ: how to use Barrier Cream, ingredient safety, 72-hour hydration testing, shipping, returns, and batch restocks.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232f3834'/><ellipse cx='32' cy='20' rx='16' ry='6' fill='none' stroke='%23e0be7b' stroke-width='3'/><rect x='22' y='30' width='20' height='18' rx='5' fill='%23ffffff'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="skin.css"></head><body><header>
-  <nav aria-label="Main">
-    <a class="wordmark" href="index.html#">Halo Skin</a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
-    <ul class="nav-links" id="menu">
-      <li><a href="index.html#product">Barrier Cream</a></li>
-      <li><a href="index.html#ingredients">Inside the jar</a></li>
-      <li><a href="index.html#reviews">Reviews</a></li>
-      <li><a href="faq.html">FAQ</a></li></ul><button class="cart">Bag (0)</button>
-  </nav>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="skin.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand-mark" href="index.html#top" aria-label="Halo Skin home">
+      <svg viewBox="0 0 160 40" width="144" height="36" role="img" aria-hidden="true" focusable="false">
+        <ellipse class="brand-halo" cx="76" cy="10" rx="18" ry="4.5" transform="rotate(-8 76 10)" pathLength="1"></ellipse>
+        <text x="0" y="30" fill="currentColor" font-family="Cormorant Garamond, Georgia, serif" font-size="22" font-weight="500" letter-spacing="3.5">HALO SKIN</text>
+      </svg>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Main">
+      <a href="index.html#product">Barrier Cream</a>
+      <a href="index.html#ingredients">Inside the jar</a>
+      <a href="index.html#science">Clinical results</a>
+      <a href="index.html#reviews">Reviews</a>
+      <a href="faq.html" aria-current="page">FAQ</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="motion-btn" data-motion-toggle aria-pressed="false" aria-label="Pause motion">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+          <rect class="motion-icon-pause-a" x="3" y="2.5" width="3.5" height="11"></rect>
+          <rect class="motion-icon-pause-b" x="9.5" y="2.5" width="3.5" height="11"></rect>
+        </svg>
+        <span class="motion-label-text" data-motion-label>Pause motion</span>
+      </button>
+
+      <button type="button" class="cta cta--dark cta--compact header-bag" data-bag-open aria-controls="bag-dialog">
+        <span data-bag-label>Open bag (0)</span>
+        <span class="cta-arrow" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"></path></svg>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"></path></svg>
+        </span>
+      </button>
+
+      <button type="button" class="mobile-bag-btn tabular" data-bag-open aria-controls="bag-dialog" data-bag-label-short>Bag (0)</button>
+
+      <button type="button" class="burger-btn" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
+        <span class="burger-lines" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </div>
 </header>
 
-<main id="website">
-  <section class="head">
-    <div class="halo-dot" aria-hidden="true"></div>
-    <h1>Your questions, <em>answered</em></h1>
-    <p>Everything people ask us about Barrier Cream, skin barriers, and small jars that last longer than they look.</p>
+<div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
+  <ul class="drawer-list">
+    <li><a href="index.html#product"><span>Barrier Cream</span><span class="drawer-index">[01]</span></a></li>
+    <li><a href="index.html#ingredients"><span>Inside the jar</span><span class="drawer-index">[02]</span></a></li>
+    <li><a href="index.html#science"><span>Clinical results</span><span class="drawer-index">[03]</span></a></li>
+    <li><a href="index.html#reviews"><span>Reviews</span><span class="drawer-index">[04]</span></a></li>
+    <li><a href="faq.html" aria-current="page"><span>FAQ</span><span class="drawer-index">[05]</span></a></li>
+  </ul>
+  <div class="drawer-foot">
+    <button type="button" class="cta cta--dark" data-add-bag>
+      <span>Add to bag</span>
+      <span class="cta-arrow" aria-hidden="true">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"></path></svg>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"></path></svg>
+      </span>
+    </button>
+    <p class="drawer-meta">$38 for 50 ml, fragrance-free, 30-day empty-jar returns.</p>
+  </div>
+</div>
+
+<main id="main-content">
+  <section class="faq-hero" aria-labelledby="faq-page-title">
+    <div class="container faq-hero-grid">
+      <div>
+        <p class="eyebrow">Frequently asked questions</p>
+        <h1 id="faq-page-title">Your questions, <em>answered</em></h1>
+        <p>Everything people ask about Barrier Cream, skin barriers, clinical testing, shipping, and small batches that last about ten weeks.</p>
+      </div>
+      <div class="faq-hero-media">
+        <img src="images/swatch.webp" alt="Swatch smear of Halo Skin Barrier Cream on warm beige surface" width="1100" height="880" fetchpriority="high" decoding="sync">
+      </div>
+    </div>
   </section>
 
-  <section class="faqs" aria-label="Frequently asked questions">
-    <details open>
-      <summary>How do I use Barrier Cream?</summary>
-      <p>A pea-sized amount, morning and night, as the last step of your routine. Warm it between fingertips and press over the whole face — it seals everything underneath, so serums go first. One jar lasts about ten weeks used twice daily.</p>
-    </details>
-    <details>
-      <summary>Will it work with retinol or acids?</summary>
-      <p>That's exactly when you want it. Barrier Cream buffers the dryness that actives cause — apply it after your retinol or exfoliating acid. On heavy-active nights, some customers use the "sandwich" method: cream, active, cream. Your skin, your rules.</p>
-    </details>
-    <details>
-      <summary>Is it safe for sensitive or acne-prone skin?</summary>
-      <p>It's fragrance-free, essential-oil-free, and non-comedogenic (tested). The formula was built for reactive skin first — everything else is a bonus. If you have a diagnosed skin condition, show the ingredient list to your dermatologist; it fits on one breath.</p>
-    </details>
-    <details>
-      <summary>What does "72-hour hydration" actually mean?</summary>
-      <p>In independent corneometer testing on 33 participants, skin moisture levels stayed measurably above baseline for 72 hours after one application. It doesn't mean you should apply it every three days — it means the barrier holds even when your routine slips.</p>
-    </details>
-    <details>
-      <summary>What's your shipping and returns policy?</summary>
-      <p>Free shipping over $50, dispatched within 48 hours. And our returns policy is genuinely relaxed: 30 days, even if the jar comes back empty. If it didn't work for your skin, we'd rather know than keep the $38.</p>
-    </details>
-    <details>
-      <summary>When is the next restock?</summary>
-      <p>We make Barrier Cream in small batches, six weeks apart. It's in stock now; the last restock sold through in eleven days. Subscribers are never affected — their jars are reserved from each batch first.</p>
-    </details>
+  <section class="faq-band" aria-labelledby="faq-list-heading">
+    <div class="container faq-grid">
+      <div class="faq-aside">
+        <p class="eyebrow">Six common topics</p>
+        <h2 id="faq-list-heading">Routine, safety, and <em>orders</em></h2>
+        <a class="cta cta--stroke" href="index.html#product">
+          <span>Back to product</span>
+          <span class="cta-arrow" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"></path></svg>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"></path></svg>
+          </span>
+        </a>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="full-faq-1" id="full-btn-1">
+            <span class="faq-index tabular">[01]</span>
+            <span class="faq-question">How do I use Barrier Cream?</span>
+            <span class="faq-plus" aria-hidden="true"></span>
+          </button>
+          <div class="faq-panel" id="full-faq-1" role="region" aria-labelledby="full-btn-1" data-open="true">
+            <div class="faq-panel-inner">
+              <p>A pea-sized amount, morning and night, as the last step of your routine. Warm it between fingertips and press over the whole face so serums go first. One jar lasts about ten weeks used twice daily.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="full-faq-2" id="full-btn-2">
+            <span class="faq-index tabular">[02]</span>
+            <span class="faq-question">Will it work with retinol or acids?</span>
+            <span class="faq-plus" aria-hidden="true"></span>
+          </button>
+          <div class="faq-panel" id="full-faq-2" role="region" aria-labelledby="full-btn-2" data-open="false">
+            <div class="faq-panel-inner">
+              <p>Yes. Barrier Cream buffers the dryness that actives cause, so apply it after your retinol or exfoliating acid. On heavy-active nights, some customers use the "sandwich" method: cream, active, cream. Your skin, your rules.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="full-faq-3" id="full-btn-3">
+            <span class="faq-index tabular">[03]</span>
+            <span class="faq-question">Is it safe for sensitive or acne-prone skin?</span>
+            <span class="faq-plus" aria-hidden="true"></span>
+          </button>
+          <div class="faq-panel" id="full-faq-3" role="region" aria-labelledby="full-btn-3" data-open="false">
+            <div class="faq-panel-inner">
+              <p>It is fragrance-free, essential-oil-free, and tested non-comedogenic. The formula was built for reactive skin first. If you have a diagnosed skin condition, show the ingredient list to your dermatologist.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="full-faq-4" id="full-btn-4">
+            <span class="faq-index tabular">[04]</span>
+            <span class="faq-question">What does "72-hour hydration" actually mean?</span>
+            <span class="faq-plus" aria-hidden="true"></span>
+          </button>
+          <div class="faq-panel" id="full-faq-4" role="region" aria-labelledby="full-btn-4" data-open="false">
+            <div class="faq-panel-inner">
+              <p>In independent corneometer testing on 33 participants, skin moisture levels stayed measurably above baseline for 72 hours after one application. You do not need to skip days; the barrier keeps holding even when your routine slips.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="full-faq-5" id="full-btn-5">
+            <span class="faq-index tabular">[05]</span>
+            <span class="faq-question">What is your shipping and returns policy?</span>
+            <span class="faq-plus" aria-hidden="true"></span>
+          </button>
+          <div class="faq-panel" id="full-faq-5" role="region" aria-labelledby="full-btn-5" data-open="false">
+            <div class="faq-panel-inner">
+              <p>Free shipping over $50, dispatched within 48 hours. Returns are accepted for 30 days, even if the jar comes back empty. If it did not work for your skin, send it back for a refund of the $38.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="full-faq-6" id="full-btn-6">
+            <span class="faq-index tabular">[06]</span>
+            <span class="faq-question">When is the next restock?</span>
+            <span class="faq-plus" aria-hidden="true"></span>
+          </button>
+          <div class="faq-panel" id="full-faq-6" role="region" aria-labelledby="full-btn-6" data-open="false">
+            <div class="faq-panel-inner">
+              <p>We make Barrier Cream in small batches, six weeks apart. It is in stock now; the last restock sold through in eleven days. Subscribers receive reserved jars from each batch first.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section class="cta">
-    <h2>Still curious? Your skin can answer.</h2>
-    <button class="btn">Add to bag　—　$38</button>
+  <section class="closing-cta is-dark" aria-labelledby="faq-cta-heading">
+    <div class="closing-bg" data-closing-bg>
+      <img src="images/stat-bg.webp" alt="" width="1400" height="1120" loading="lazy" decoding="async">
+    </div>
+    <div class="closing-scrim" aria-hidden="true"></div>
+    <div class="container closing-grid">
+      <div class="closing-copy">
+        <p class="eyebrow">Barrier Cream, 50 ml</p>
+        <h2 id="faq-cta-heading">Still curious? <em>Your skin can answer</em></h2>
+        <p>$38, fragrance-free, vegan, with 30-day empty-jar returns.</p>
+        <button type="button" class="cta cta--light cta--wide" data-add-bag>
+          <span>Add to bag</span>
+          <span class="cta-arrow" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"></path></svg>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"></path></svg>
+          </span>
+        </button>
+      </div>
+    </div>
   </section>
 </main>
-<footer><a class="wordmark" href="index.html#website">Halo Skin</a>
-<p>Free shipping over $50 · 30-day empty-jar returns</p>
-<a href="faq.html">FAQ</a>　<a href="index.html#product">Barrier Cream</a>
-<small>© 2026 Halo Skin — a WAYYSTAR Technologies concept</small></footer>
-<dialog aria-labelledby="bag-title"><button class="close" aria-label="Close bag">×</button><h2 id="bag-title">Your bag</h2>
-<div class="item"><img src="images/product-hero.webp" alt=""><p>Barrier Cream · 50 ml</p>
-<button aria-label="Remove one">−</button> <output></output> <button aria-label="Add one">+</button></div>
-<p class="total" aria-live="polite"></p><small>Concept store · Checkout unavailable</small></dialog>
-<script src="skin.js"></script></body></html>
+
+<footer class="site-footer" id="footer">
+  <div class="container footer-inner" data-footer-inner>
+    <div class="footer-row">
+      <div class="footer-brand">
+        <a class="brand-mark" href="index.html#top" aria-label="Back to Halo Skin home">
+          <svg viewBox="0 0 160 40" width="144" height="36" role="img" aria-hidden="true" focusable="false">
+            <ellipse class="brand-halo" cx="76" cy="10" rx="18" ry="4.5" transform="rotate(-8 76 10)" pathLength="1"></ellipse>
+            <text x="0" y="30" fill="currentColor" font-family="Cormorant Garamond, Georgia, serif" font-size="22" font-weight="500" letter-spacing="3.5">HALO SKIN</text>
+          </svg>
+        </a>
+        <p>Free shipping over $50, dispatched within 48 hours. 30-day empty-jar returns on Barrier Cream.</p>
+      </div>
+
+      <div class="footer-specs" aria-label="Order terms">
+        <div class="spec-tile">
+          <strong class="tabular">$50+</strong>
+          <span>Free shipping threshold</span>
+        </div>
+        <div class="spec-tile">
+          <strong class="tabular">48 hrs</strong>
+          <span>Dispatch window</span>
+        </div>
+        <div class="spec-tile">
+          <strong class="tabular">30 days</strong>
+          <span>Empty-jar returns</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-row">
+      <div class="footer-contact">
+        <h2>Explore <em>Barrier Cream</em></h2>
+        <p>Inspect formulation details, 72-hour corneometer testing, and verified customer reviews.</p>
+        <a class="cta cta--stroke-light" href="index.html#product">
+          <span>View Barrier Cream</span>
+          <span class="cta-arrow" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"></path></svg>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"></path></svg>
+          </span>
+        </a>
+      </div>
+
+      <div class="footer-links-grid">
+        <div class="footer-col">
+          <h3>Product</h3>
+          <ul>
+            <li><a href="index.html#product">Barrier Cream</a></li>
+            <li><a href="index.html#texture">Texture</a></li>
+            <li><a href="index.html#formula">Formulation</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Details</h3>
+          <ul>
+            <li><a href="index.html#ingredients">Inside the jar</a></li>
+            <li><a href="index.html#ritual">Daily routine</a></li>
+            <li><a href="index.html#science">Clinical results</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Information</h3>
+          <ul>
+            <li><a href="index.html#reviews">Reviews</a></li>
+            <li><a href="faq.html" aria-current="page">FAQ</a></li>
+            <li><a href="index.html#order">Restock status</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; <span data-current-year>2027</span> Halo Skin. A WAYYSTAR Technologies concept.</p>
+      <p>Concept store. Checkout unavailable.</p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="bag-dialog" id="bag-dialog" aria-labelledby="bag-title">
+  <div>
+    <div class="bag-head">
+      <h2 id="bag-title">Your bag</h2>
+      <button type="button" class="icon-btn" id="bag-close" aria-label="Close bag">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"></path></svg>
+      </button>
+    </div>
+    <div class="bag-body">
+      <div class="bag-item" id="bag-item" hidden>
+        <img src="images/product-hero.webp" alt="Halo Skin Barrier Cream jar" width="96" height="77" loading="lazy" decoding="async">
+        <div>
+          <p class="bag-item-title">Barrier Cream</p>
+          <p class="bag-item-meta tabular">50 ml, $38 each</p>
+          <div class="qty-controls">
+            <button type="button" id="qty-dec" aria-label="Remove one"><svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 7h9"></path></svg></button>
+            <output id="qty-out" class="tabular">0</output>
+            <button type="button" id="qty-inc" aria-label="Add one"><svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9"></path></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="bag-foot">
+    <p class="bag-total tabular" id="bag-total" aria-live="polite">Your bag is empty.</p>
+    <p class="bag-note">Concept store. Checkout unavailable.</p>
+  </div>
+</dialog>
+
+<script>(function(){var y=String(new Date().getFullYear());var els=document.querySelectorAll('[data-current-year]');for(var i=0;i<els.length;i++){els[i].textContent=y;}})();</script>
+<script defer src="skin.js"></script>
+</body>
+</html>
