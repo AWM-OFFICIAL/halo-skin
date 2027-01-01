@@ -368,14 +368,15 @@
     });
   }
 
-  /* Study notes popover */
+  /* Study notes popover and methodology deep-links */
   var studyToggle = qs('#study-toggle');
   var studyPopover = qs('#study-popover');
+  function setStudyOpen(open) {
+    if (!studyToggle || !studyPopover) return;
+    studyToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    studyPopover.hidden = !open;
+  }
   if (studyToggle && studyPopover) {
-    function setStudyOpen(open) {
-      studyToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      studyPopover.hidden = !open;
-    }
     studyToggle.addEventListener('click', function (event) {
       event.stopPropagation();
       setStudyOpen(studyPopover.hidden);
@@ -392,6 +393,11 @@
       }
     });
   }
+  qsa('[data-open-study]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      setStudyOpen(true);
+    });
+  });
 
   /* Metric count-up on entry */
   var counters = qsa('[data-count-to]');
@@ -445,7 +451,7 @@
     setReview(0);
   }
 
-  /* Smooth FAQ accordion */
+  /* Smooth FAQ accordion (auto-opens targeted FAQ item from URL hash) */
   qsa('.faq-trigger').forEach(function (trigger) {
     trigger.addEventListener('click', function () {
       var panelId = trigger.getAttribute('aria-controls');
@@ -456,6 +462,17 @@
       panel.setAttribute('data-open', nextOpen ? 'true' : 'false');
     });
   });
+  if (window.location && window.location.hash) {
+    var hashItem = document.getElementById(window.location.hash.slice(1));
+    if (hashItem && hashItem.classList.contains('faq-item')) {
+      var hashTrigger = qs('.faq-trigger', hashItem);
+      var hashPanel = qs('.faq-panel', hashItem);
+      if (hashTrigger && hashPanel) {
+        hashTrigger.setAttribute('aria-expanded', 'true');
+        hashPanel.setAttribute('data-open', 'true');
+      }
+    }
+  }
 
   /* Working bag dialog with persistent quantity */
   var bagDialog = qs('#bag-dialog');
@@ -585,12 +602,12 @@
   var heroTime = 0;
   var heroSprites = [];
   var heroParticles = [];
-  var orbX = 0.62;
-  var orbY = 0.48;
+  var orbX = 0.75;
+  var orbY = 0.50;
   var orbVx = 0;
   var orbVy = 0;
-  var ptrNormX = 0.62;
-  var ptrNormY = 0.46;
+  var ptrNormX = 0.75;
+  var ptrNormY = 0.50;
   var ptrActive = false;
 
   var heroNextNames = ['Next: Barrier', 'Next: Seal', 'Explore texture'];
@@ -657,24 +674,22 @@
   function initHeroCanvas() {
     if (!heroCanvas || !heroCtx || !heroViewport) return;
     heroSprites = [buildDropletSprite(0), buildDropletSprite(1), buildDropletSprite(2)];
-    var count = window.innerWidth < 1024 ? 120 : 220;
+    var count = window.innerWidth < 1024 ? 42 : 72;
     heroParticles = [];
     var golden = Math.PI * (3 - Math.sqrt(5));
     for (var i = 0; i < count; i++) {
       var u = (i + 0.5) / count;
       var phi = Math.acos(1 - 2 * u);
       var theta = golden * i;
-      var rCore = 0.21 + (i % 7) * 0.012;
+      var rCore = 0.16 + (i % 6) * 0.011;
       heroParticles.push({
-        /* Act 0 flock positions (3D normalized around origin) */
-        fx: (Math.sin(i * 12.9898) * 0.5 + Math.cos(i * 4.13) * 0.5) * 0.9,
-        fy: (Math.sin(i * 7.21) * 0.5 + Math.cos(i * 3.17) * 0.5) * 0.58,
-        fz: Math.sin(i * 19.31) * 0.85,
-        /* Act 1 Fibonacci spherical core positions */
+        fx: (Math.sin(i * 12.9898) * 0.5 + Math.cos(i * 4.13) * 0.5) * 0.42,
+        fy: (Math.sin(i * 7.21) * 0.5 + Math.cos(i * 3.17) * 0.5) * 0.34,
+        fz: Math.sin(i * 19.31) * 0.55,
         cx: Math.sin(phi) * Math.cos(theta) * rCore,
         cy: Math.cos(phi) * rCore,
         cz: Math.sin(phi) * Math.sin(theta) * rCore,
-        size: 0.45 + ((i * 37) % 100) / 100 * 1.15,
+        size: 0.42 + ((i * 37) % 100) / 100 * 0.85,
         kind: i % 5 === 0 ? 0 : (i % 3 === 0 ? 2 : 1),
         phase: (i * 1.618) % (Math.PI * 2)
       });
@@ -728,14 +743,8 @@
   function jumpToHeroAct(act) {
     var clamped = clamp(act, 0, 2);
     heroManualAct = clamped;
-    if (window.innerWidth >= 1024 && heroSection) {
-      var span = Math.max(1, heroSection.offsetHeight - window.innerHeight);
-      var targetTop = heroSection.offsetTop + (clamped / 2) * span;
-      window.scrollTo({ top: targetTop, behavior: isMotionPaused() ? 'auto' : 'smooth' });
-    } else {
-      heroTargetS = clamped;
-      setHeroActUI(clamped);
-    }
+    heroTargetS = clamped;
+    setHeroActUI(clamped);
     wakeScrollLoop();
   }
 
@@ -764,8 +773,8 @@
     heroViewport.addEventListener('pointermove', function (event) {
       if (isMotionPaused() || window.innerWidth < 1024) return;
       var rect = heroViewport.getBoundingClientRect();
-      ptrNormX = clamp((event.clientX - rect.left) / Math.max(1, rect.width), 0.12, 0.88);
-      ptrNormY = clamp((event.clientY - rect.top) / Math.max(1, rect.height), 0.14, 0.82);
+      ptrNormX = clamp((event.clientX - rect.left) / Math.max(1, rect.width), 0.60, 0.88);
+      ptrNormY = clamp((event.clientY - rect.top) / Math.max(1, rect.height), 0.24, 0.72);
       ptrActive = true;
       wakeScrollLoop();
     });
@@ -780,8 +789,10 @@
     ctx.clearRect(0, 0, heroW, heroH);
 
     var isMobile = heroW < 1024;
-    var centerX = isMobile ? heroW * 0.52 : heroW * 0.62;
-    var centerY = isMobile ? heroH * 0.66 : heroH * 0.52;
+    var centerX = isMobile ? heroW * 0.52 : heroW * 0.75;
+    var centerY = isMobile ? heroH * 0.74 : heroH * 0.50;
+    var safeLeft = isMobile ? 0 : heroW * 0.52;
+    var safeTop = isMobile ? heroH * 0.52 : 0;
     var unit = Math.min(heroW, heroH);
 
     /* Act blending weights */
@@ -792,32 +803,32 @@
     var flockW = 1 - clamp(S, 0, 1);
     var smoothFlock = flockW * flockW * (3 - 2 * flockW);
 
-    /* Spring-damped luminous orb */
-    var aimX = ptrActive && !isMobile ? ptrNormX : (centerX / heroW) + Math.sin(t * 0.55) * 0.055;
-    var aimY = ptrActive && !isMobile ? ptrNormY : (centerY / heroH) + Math.cos(t * 0.42) * 0.04;
-    orbVx = (orbVx + (aimX - orbX) * 0.032) * 0.82;
-    orbVy = (orbVy + (aimY - orbY) * 0.032) * 0.82;
+    /* Calm spring-damped luminous orb inside right safe zone */
+    var aimX = ptrActive && !isMobile ? ptrNormX : (centerX / heroW) + Math.sin(t * 0.22) * 0.025;
+    var aimY = ptrActive && !isMobile ? ptrNormY : (centerY / heroH) + Math.cos(t * 0.18) * 0.02;
+    orbVx = (orbVx + (aimX - orbX) * 0.018) * 0.86;
+    orbVy = (orbVy + (aimY - orbY) * 0.018) * 0.86;
     orbX += orbVx;
     orbY += orbVy;
 
-    var ox = orbX * heroW;
-    var oy = orbY * heroH;
-    var horizonY = isMobile ? heroH * 0.84 : heroH * 0.74;
+    var ox = Math.max(safeLeft + unit * 0.08, orbX * heroW);
+    var oy = Math.max(safeTop + unit * 0.06, orbY * heroH);
+    var horizonY = isMobile ? heroH * 0.88 : heroH * 0.76;
 
     /* Horizon atmospheric sheen */
-    var hGrad = ctx.createRadialGradient(centerX, horizonY, 0, centerX, horizonY, unit * 0.9);
-    hGrad.addColorStop(0, 'rgba(136, 174, 214, ' + (0.14 * (1 - smoothSeal * 0.55)).toFixed(3) + ')');
-    hGrad.addColorStop(0.55, 'rgba(30, 44, 66, 0.08)');
+    var hGrad = ctx.createRadialGradient(centerX, horizonY, 0, centerX, horizonY, unit * 0.55);
+    hGrad.addColorStop(0, 'rgba(136, 174, 214, ' + (0.12 * (1 - smoothSeal * 0.55)).toFixed(3) + ')');
+    hGrad.addColorStop(0.55, 'rgba(30, 44, 66, 0.06)');
     hGrad.addColorStop(1, 'rgba(7, 10, 15, 0)');
     ctx.fillStyle = hGrad;
     ctx.fillRect(0, 0, heroW, heroH);
 
     /* Primary ambient light orb behind particles */
-    var orbRad = unit * (0.28 + smoothCore * 0.08);
+    var orbRad = unit * (0.24 + smoothCore * 0.06);
     var oGrad = ctx.createRadialGradient(ox, oy, 0, ox, oy, orbRad);
-    oGrad.addColorStop(0, 'rgba(255, 252, 244, ' + (0.85 * (1 - smoothSeal * 0.7)).toFixed(3) + ')');
-    oGrad.addColorStop(0.18, 'rgba(182, 216, 255, ' + (0.48 * (1 - smoothSeal * 0.6)).toFixed(3) + ')');
-    oGrad.addColorStop(0.45, 'rgba(224, 190, 123, ' + (0.18 * (smoothCore + 0.4)).toFixed(3) + ')');
+    oGrad.addColorStop(0, 'rgba(255, 252, 244, ' + (0.72 * (1 - smoothSeal * 0.7)).toFixed(3) + ')');
+    oGrad.addColorStop(0.2, 'rgba(182, 216, 255, ' + (0.38 * (1 - smoothSeal * 0.6)).toFixed(3) + ')');
+    oGrad.addColorStop(0.48, 'rgba(224, 190, 123, ' + (0.15 * (smoothCore + 0.4)).toFixed(3) + ')');
     oGrad.addColorStop(1, 'rgba(7, 10, 15, 0)');
     ctx.fillStyle = oGrad;
     ctx.beginPath();
@@ -826,41 +837,40 @@
 
     /* Mirrored water reflection of the light orb (strongest in Act 0) */
     if (smoothFlock > 0.05) {
-      var refY = horizonY + (horizonY - oy) * 0.42;
-      var refGrad = ctx.createRadialGradient(ox, refY, 0, ox, refY, unit * 0.16);
-      refGrad.addColorStop(0, 'rgba(210, 232, 255, ' + (0.36 * smoothFlock).toFixed(3) + ')');
-      refGrad.addColorStop(0.45, 'rgba(148, 184, 224, ' + (0.12 * smoothFlock).toFixed(3) + ')');
+      var refY = horizonY + (horizonY - oy) * 0.36;
+      var refGrad = ctx.createRadialGradient(ox, refY, 0, ox, refY, unit * 0.14);
+      refGrad.addColorStop(0, 'rgba(210, 232, 255, ' + (0.28 * smoothFlock).toFixed(3) + ')');
+      refGrad.addColorStop(0.45, 'rgba(148, 184, 224, ' + (0.09 * smoothFlock).toFixed(3) + ')');
       refGrad.addColorStop(1, 'rgba(7, 10, 15, 0)');
       ctx.save();
       ctx.translate(ox, refY);
-      ctx.scale(1.6, 0.45);
+      ctx.scale(1.5, 0.42);
       ctx.translate(-ox, -refY);
       ctx.fillStyle = refGrad;
       ctx.beginPath();
-      ctx.arc(ox, refY, unit * 0.16, 0, Math.PI * 2);
+      ctx.arc(ox, refY, unit * 0.14, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     }
 
-    /* Act 0 & Act 1: 3D depth-sorted lipid and moisture spheres */
+    /* Act 0 & Act 1: Calm, safe-zone lipid and moisture spheres */
     var pAlpha = 1 - smoothSeal * 0.88;
     if (pAlpha > 0.02) {
-      var rotY = t * 0.24 + (ptrNormX - 0.5) * 0.45;
+      var rotY = t * 0.065 + (ptrNormX - 0.72) * 0.14;
       var cosR = Math.cos(rotY);
       var sinR = Math.sin(rotY);
       var drawList = [];
 
       for (var i = 0; i < heroParticles.length; i++) {
         var p = heroParticles[i];
-        var driftX = p.fx + Math.sin(t * 0.35 + p.phase) * 0.055;
-        var driftY = p.fy + Math.cos(t * 0.28 + p.phase) * 0.045;
-        var driftZ = p.fz + Math.sin(t * 0.22 + p.phase * 1.3) * 0.06;
+        var driftX = p.fx + Math.sin(t * 0.18 + p.phase) * 0.018;
+        var driftY = p.fy + Math.cos(t * 0.15 + p.phase) * 0.016;
+        var driftZ = p.fz + Math.sin(t * 0.12 + p.phase * 1.3) * 0.02;
 
         var bx = driftX * (1 - smoothCore) + p.cx * smoothCore;
         var by = driftY * (1 - smoothCore) + p.cy * smoothCore;
         var bz = driftZ * (1 - smoothCore) + p.cz * smoothCore;
 
-        /* Softly pull inward during transition into Act 2 dewdrop */
         var shrink = 1 - smoothSeal * 0.55;
         bx *= shrink;
         by *= shrink;
@@ -869,18 +879,18 @@
         var rx = bx * cosR - bz * sinR;
         var rz = bx * sinR + bz * cosR;
         var persp = 1.65 / (1.85 + rz);
-        var sx = centerX + rx * unit * 0.82 * persp;
-        var sy = centerY + by * unit * 0.72 * persp;
-        var sr = p.size * unit * 0.021 * persp * (1 + smoothCore * 0.28);
+        var sx = centerX + rx * unit * 0.56 * persp;
+        var sy = centerY + by * unit * 0.54 * persp;
+        var sr = p.size * unit * 0.021 * persp * (1 + smoothCore * 0.24);
 
-        if (sr < 1 || sx < -sr || sx > heroW + sr || sy < -sr || sy > heroH + sr) continue;
+        if (sr < 1 || sx - sr < safeLeft || sy - sr < safeTop || sx > heroW + sr || sy > heroH + sr) continue;
         drawList.push({ x: sx, y: sy, z: rz, r: sr, kind: p.kind });
       }
 
       drawList.sort(function (a, b) { return b.z - a.z; });
       for (var j = 0; j < drawList.length; j++) {
         var d = drawList[j];
-        var depthFade = clamp(0.95 - d.z * 0.32, 0.25, 1);
+        var depthFade = clamp(0.72 - d.z * 0.28, 0.2, 0.72);
         ctx.globalAlpha = depthFade * pAlpha;
         ctx.drawImage(heroSprites[d.kind], d.x - d.r, d.y - d.r, d.r * 2, d.r * 2);
       }
@@ -889,9 +899,9 @@
 
     /* Act 2: Sculpted translucent liquid cushion and luminous floor caustics */
     if (smoothSeal > 0.04) {
-      var blobX = centerX + (ptrNormX - 0.62) * 34;
-      var blobY = centerY - unit * 0.04 + Math.sin(t * 0.7) * 8;
-      var br = unit * (0.16 + smoothSeal * 0.085);
+      var blobX = centerX + (ptrNormX - 0.75) * 20;
+      var blobY = centerY - unit * 0.03 + Math.sin(t * 0.32) * 4;
+      var br = unit * (0.14 + smoothSeal * 0.065);
 
       /* Caustic horizon rings */
       var cY = horizonY + unit * 0.06;
@@ -1019,16 +1029,9 @@
 
     var heroVisible = Boolean(m.heroRect && m.heroRect.bottom > 0 && m.heroRect.top < m.vh);
     if (heroSection && heroVisible) {
-      if (m.vw >= 1024) {
-        var hSpan = Math.max(1, m.heroRect.height - m.vh);
-        heroTargetS = clamp((-m.heroRect.top) / hSpan, 0, 1) * 2;
-      } else {
-        heroTargetS = heroManualAct;
-      }
-      heroSmoothS += (heroTargetS - heroSmoothS) * (isMotionPaused() ? 1 : 0.12);
-      var actIdx = clamp(Math.round(heroTargetS), 0, 2);
-      heroManualAct = actIdx;
-      setHeroActUI(actIdx);
+      heroTargetS = heroManualAct;
+      heroSmoothS += (heroTargetS - heroSmoothS) * (isMotionPaused() ? 1 : 0.1);
+      setHeroActUI(heroManualAct);
 
       /* Interpolate dark canvas ground across acts */
       var seg = Math.min(1, Math.floor(heroSmoothS));
@@ -1043,7 +1046,7 @@
       }
 
       if (!isMotionPaused()) {
-        heroTime += 0.016;
+        heroTime += 0.008;
       }
       renderHeroCanvas(heroSmoothS, heroTime);
     }
