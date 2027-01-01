@@ -78,49 +78,64 @@
 
 <main id="main-content">
   <section class="hero" id="product" aria-labelledby="hero-heading">
-    <div class="container hero-inner">
-      <div class="hero-top">
-        <h1 class="hero-title" id="hero-heading" aria-label="Barrier care built for sensitive skin">
+    <div class="hero-editorial">
+      <div class="hero-copy-stack" data-hero-editorial>
+        <h1 class="hero-title" id="hero-heading" aria-label="Barrier Cream for sensitive skin">
           <span class="word-mask" aria-hidden="true"><span class="word-inner" style="--wi:0">Barrier</span></span>
-          <span class="word-mask" aria-hidden="true"><span class="word-inner" style="--wi:1">care</span></span>
-          <span class="word-mask" aria-hidden="true"><span class="word-inner" style="--wi:2">built</span></span>
+          <span class="word-mask" aria-hidden="true"><span class="word-inner" style="--wi:1">Cream</span></span>
           <br>
-          <span class="word-mask" aria-hidden="true"><span class="word-inner" style="--wi:3">for</span></span>
-          <span class="word-mask" aria-hidden="true"><span class="word-inner" style="--wi:4"><em>sensitive</em></span></span>
-          <span class="word-mask" aria-hidden="true"><span class="word-inner" style="--wi:5"><em>skin</em></span></span>
+          <span class="word-mask" aria-hidden="true"><span class="word-inner" style="--wi:2"><em>for</em></span></span>
+          <span class="word-mask" aria-hidden="true"><span class="word-inner" style="--wi:3"><em>sensitive</em></span></span>
+          <span class="word-mask" aria-hidden="true"><span class="word-inner" style="--wi:4"><em>skin</em></span></span>
         </h1>
+        <p class="hero-lead hero-stagger">Five percent ceramides, panthenol B5, and oat lipids in a 50 ml ceramic jar, measured to hold moisture for 72 hours.</p>
+        <div class="hero-cta-row hero-stagger">
+          <button type="button" class="cta cta--dark" data-add-bag>
+            <span>Add to bag</span>
+            <span class="cta-arrow" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"></path></svg>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"></path></svg>
+            </span>
+          </button>
+          <span class="hero-meta tabular">$38, 50 ml, fragrance-free</span>
+        </div>
       </div>
 
-      <div class="hero-bottom hero-stagger">
-        <div class="hero-left">
-          <a class="hero-scroll-cue" href="#texture">
-            <span>Scroll</span>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2.5v10.5M3.5 9L8 13.5 12.5 9"></path></svg>
+      <div class="hero-footer hero-stagger">
+        <div class="hero-metrics">
+          <a class="hero-metric" href="#science">
+            <strong class="tabular">72 hrs</strong>
+            <span>Hydration above baseline</span>
           </a>
-          <a class="hero-medallion" href="#reviews">
-            <span class="medallion-circle">
-              <img src="images/product-hero.webp" alt="Halo Skin Barrier Cream 50 ml ceramic jar with brushed gold lid" width="1200" height="960" fetchpriority="high" decoding="sync">
-            </span>
-            <span class="medallion-text">
-              <strong>Barrier Cream, 50 ml</strong>
-              <span class="tabular">4.9 from 1,248 reviews</span>
-            </span>
+          <a class="hero-metric" href="#reviews">
+            <strong class="tabular">4.9 / 5</strong>
+            <span>From 1,248 reviews</span>
           </a>
         </div>
+        <a class="hero-scroll-cue" href="#texture">
+          <span>Scroll to texture</span>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2.5v10.5M3.5 9L8 13.5 12.5 9"></path></svg>
+        </a>
+      </div>
+    </div>
 
-        <div class="hero-right">
-          <p class="hero-lead">Halo Skin pairs 5% ceramide complex, panthenol B5, and oat lipid extract for 72-hour hydration after one application.</p>
-          <div class="hero-cta-row">
-            <button type="button" class="cta cta--stroke" data-add-bag>
-              <span>Add to bag</span>
-              <span class="cta-arrow" aria-hidden="true">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"></path></svg>
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"></path></svg>
-              </span>
-            </button>
-            <span class="hero-meta tabular">$38, fragrance-free and vegan</span>
-          </div>
+    <div class="hero-stage" data-hero-stage>
+      <div class="hero-stage-media">
+        <img class="hero-jar-img" data-hero-img src="images/product-hero.webp" alt="Halo Skin Barrier Cream 50 ml ceramic jar with brushed gold lid" width="1200" height="960" fetchpriority="high" decoding="sync">
+        <div class="hero-stage-sheen" aria-hidden="true"></div>
+        <svg class="hero-arc" viewBox="0 0 640 600" fill="none" aria-hidden="true" focusable="false">
+          <ellipse class="hero-arc-path" cx="320" cy="306" rx="284" ry="198" transform="rotate(-11 320 306)" pathLength="1"></ellipse>
+          <ellipse class="hero-arc-path hero-arc-path--inner" cx="320" cy="306" rx="258" ry="172" transform="rotate(8 320 306)" pathLength="1"></ellipse>
+        </svg>
+      </div>
+
+      <div class="hero-lens">
+        <div class="hero-lens-tabs" role="group" aria-label="Inspect active ingredients">
+          <button type="button" class="lens-tab" data-lens-idx="0" aria-pressed="true">5% Ceramides</button>
+          <button type="button" class="lens-tab" data-lens-idx="1" aria-pressed="false">Panthenol B5</button>
+          <button type="button" class="lens-tab" data-lens-idx="2" aria-pressed="false">Oat lipids</button>
         </div>
+        <p class="hero-lens-note" id="hero-lens-note" aria-live="polite">Barrier lipids matched to skin's natural ratio.</p>
       </div>
     </div>
   </section>

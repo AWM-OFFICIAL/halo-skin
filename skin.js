@@ -550,8 +550,35 @@
     });
   }
 
+  /* Hero interactive Formula Lens */
+  var lensButtons = qsa('[data-lens-idx]');
+  var lensNote = qs('#hero-lens-note');
+  var heroStage = qs('[data-hero-stage]');
+  var lensData = [
+    { note: 'Barrier lipids matched to skin\'s natural ratio.', scale: '1', rot: '0deg' },
+    { note: 'Calms visible redness within the first hour.', scale: '1.035', rot: '9deg' },
+    { note: 'Breathable seal that layers under daily SPF.', scale: '1.06', rot: '-10deg' }
+  ];
+  if (lensButtons.length && lensNote && heroStage) {
+    lensButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var idx = clamp(parseInt(btn.getAttribute('data-lens-idx'), 10) || 0, 0, lensData.length - 1);
+        lensButtons.forEach(function (b, i) {
+          b.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+        });
+        lensNote.textContent = lensData[idx].note;
+        if (!isMotionPaused()) {
+          heroStage.style.setProperty('--lens-scale', lensData[idx].scale);
+          heroStage.style.setProperty('--arc-rot', lensData[idx].rot);
+        }
+      });
+    });
+  }
+
   /* Single unified requestAnimationFrame scroll loop
      All DOM geometry reads execute strictly before any DOM or canvas writes. */
+  var heroSection = qs('#product');
+  var heroEditorial = qs('[data-hero-editorial]');
   var textureSection = qs('#texture');
   var curtainEl = qs('[data-curtain]');
   var curtainImg = curtainEl ? qs('img', curtainEl) : null;
@@ -566,10 +593,43 @@
 
   var targetY = window.scrollY || 0;
   var smoothY = targetY;
+  var targetPx = 0;
+  var targetPy = 0;
+  var smoothPx = 0;
+  var smoothPy = 0;
   var prevScrollY = targetY;
   var rafId = 0;
 
+  if (heroStage) {
+    heroStage.addEventListener('pointermove', function (event) {
+      if (isMotionPaused() || window.innerWidth < 1024) return;
+      var rect = heroStage.getBoundingClientRect();
+      var nx = (event.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+      var ny = (event.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+      targetPx = clamp(nx * -20, -10, 10);
+      targetPy = clamp(ny * -16, -8, 8);
+      wakeScrollLoop();
+    });
+    heroStage.addEventListener('pointerleave', function () {
+      targetPx = 0;
+      targetPy = 0;
+      wakeScrollLoop();
+    });
+  }
+
   function resetScrollStyles() {
+    if (heroEditorial) {
+      heroEditorial.style.removeProperty('--hero-editorial-y');
+      heroEditorial.style.removeProperty('--hero-editorial-op');
+    }
+    if (heroStage) {
+      heroStage.style.removeProperty('--hero-px');
+      heroStage.style.removeProperty('--hero-py');
+      heroStage.style.removeProperty('--hero-scroll-y');
+      heroStage.style.removeProperty('--hero-scroll-scale');
+      heroStage.style.removeProperty('--lens-scale');
+      heroStage.style.removeProperty('--arc-rot');
+    }
     if (curtainEl) curtainEl.style.removeProperty('--curtain-inset');
     if (textureSection) textureSection.style.removeProperty('--curtain-progress');
     if (curtainImg) {
@@ -603,6 +663,7 @@
       vh: vh,
       vw: vw,
       rawY: window.scrollY || 0,
+      heroRect: heroSection ? heroSection.getBoundingClientRect() : null,
       curtainRect: curtainEl ? curtainEl.getBoundingClientRect() : null,
       runwayRect: formulaRunway ? formulaRunway.getBoundingClientRect() : null,
       beatRects: beats.map(function (b) { return b.getBoundingClientRect(); }),
@@ -633,6 +694,21 @@
     }
 
     var dampDelta = smoothY - targetY;
+
+    /* Section 1: Hero scroll-out handoff and damped pointer depth */
+    if (m.heroRect && m.vw >= 1024) {
+      var hProg = clamp((-m.heroRect.top) / Math.max(1, m.heroRect.height), 0, 1);
+      if (heroEditorial) {
+        heroEditorial.style.setProperty('--hero-editorial-y', (hProg * 36).toFixed(2) + 'px');
+        heroEditorial.style.setProperty('--hero-editorial-op', (1 - hProg * 0.45).toFixed(3));
+      }
+      if (heroStage) {
+        heroStage.style.setProperty('--hero-px', smoothPx.toFixed(2) + 'px');
+        heroStage.style.setProperty('--hero-py', smoothPy.toFixed(2) + 'px');
+        heroStage.style.setProperty('--hero-scroll-y', (hProg * 44).toFixed(2) + 'px');
+        heroStage.style.setProperty('--hero-scroll-scale', (1 + hProg * 0.05).toFixed(4));
+      }
+    }
 
     /* Section 2: 100svh expanding curtain with deep parallax and ring progress */
     if (m.curtainRect && curtainEl && curtainImg) {
@@ -719,9 +795,13 @@
     rafId = 0;
     targetY = window.scrollY || 0;
     smoothY += (targetY - smoothY) * 0.14;
+    smoothPx += (targetPx - smoothPx) * 0.1;
+    smoothPy += (targetPy - smoothPy) * 0.1;
     var metrics = readLayout();
     applyFrame(metrics);
-    if (!isMotionPaused() && Math.abs(targetY - smoothY) > 0.35) {
+    var movingScroll = Math.abs(targetY - smoothY) > 0.35;
+    var movingPointer = Math.abs(targetPx - smoothPx) > 0.1 || Math.abs(targetPy - smoothPy) > 0.1;
+    if (!isMotionPaused() && (movingScroll || movingPointer)) {
       rafId = requestAnimationFrame(tick);
     }
   }
