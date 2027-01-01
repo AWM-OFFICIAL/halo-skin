@@ -869,8 +869,9 @@ h3 em,
 
 .hero-viewport {
   position: relative;
-  min-height: max(680px, 100svh);
+  min-height: 0;
   height: 100svh;
+  height: 100dvh;
   overflow: clip;
   background: var(--hero-bg, var(--surface-hero));
   color: var(--ink-hero);
@@ -889,6 +890,7 @@ h3 em,
     position: sticky;
     top: 0;
     height: 100svh;
+    height: 100dvh;
   }
 }
 
@@ -972,7 +974,7 @@ h3 em,
 .hero-title-item h1,
 .hero-act-heading {
   font-family: var(--font-sans);
-  font-size: clamp(2.85rem, 8.8vw, 8.8rem);
+  font-size: clamp(2.75rem, min(8.6vw, 13.5svh), 8.6rem);
   font-weight: 500;
   line-height: 0.9;
   letter-spacing: -0.035em;
@@ -1016,11 +1018,11 @@ h3 em,
 .hero-notes {
   position: absolute;
   left: var(--gutter);
-  top: calc(var(--header-h) + 128px);
+  top: calc(var(--header-h) + clamp(98px, 15svh, 128px));
   z-index: 3;
   width: min(410px, calc(100vw - var(--gutter) * 2));
   display: grid;
-  gap: 20px;
+  gap: clamp(12px, 2svh, 20px);
 }
 
 .hero-note-stack {
@@ -1030,7 +1032,7 @@ h3 em,
 .hero-note-item {
   grid-area: 1 / 1;
   display: grid;
-  gap: 10px;
+  gap: clamp(6px, 1svh, 10px);
   opacity: 0;
   transform: translateY(10px);
   pointer-events: none;
@@ -1099,14 +1101,14 @@ h3 em,
 
 @media (min-width: 1024px) {
   .hero-titles {
-    top: calc(var(--header-h) + 8px);
+    top: calc(var(--header-h) + clamp(2px, 1svh, 10px));
     right: 140px;
   }
 
   .hero-notes {
     top: auto;
-    bottom: clamp(36px, 5svh, 52px);
-    width: min(420px, calc(100vw - 80px));
+    bottom: clamp(18px, 3.6svh, 48px);
+    width: min(440px, calc(100vw - 80px));
   }
 }
 
@@ -1195,7 +1197,7 @@ h3 em,
   .hero-scroll-hint {
     position: absolute;
     left: 50%;
-    bottom: 16px;
+    bottom: clamp(12px, 2svh, 18px);
     transform: translateX(-50%);
     z-index: 3;
     display: flex;
@@ -1216,7 +1218,7 @@ h3 em,
   .hint-line {
     position: relative;
     width: 1px;
-    height: 30px;
+    height: clamp(20px, 3.2svh, 30px);
     background: linear-gradient(180deg, rgba(236, 235, 230, 0), rgba(236, 235, 230, 0.42) 35% 65%, rgba(236, 235, 230, 0));
   }
 
@@ -2995,12 +2997,12 @@ html[data-motion="paused"] .odometer-reel { transition: none; }
   }
 
   .hero-titles {
-    top: calc(var(--header-h) + 22px);
+    top: calc(var(--header-h) + 20px);
   }
 
   .hero-notes {
-    top: calc(var(--header-h) + 124px);
-    gap: 16px;
+    top: calc(var(--header-h) + clamp(98px, 15svh, 128px));
+    gap: 14px;
   }
 
   .hero-actions .cta {
